@@ -1,0 +1,3433 @@
+{
+ "params": {
+  "feeBpsX10": "45",
+  "impactKE9": "100000000",
+  "impactMaxE9": "3000000",
+  "borrowBaseHE9": "20000",
+  "borrowSlopeHE9": "200000",
+  "feeToPoolE9": "700000000",
+  "twapWindowSlots": "140",
+  "maxDevE9": "30000000",
+  "staleSlots": "47",
+  "minDelaySlots": "2",
+  "requestTtlSlots": "140",
+  "listMinQuoteLamports": "120000000000",
+  "tier5xQuoteLamports": "400000000000",
+  "tier10xQuoteLamports": "1500000000000",
+  "reduceOnlyQuoteLamports": "60000000000",
+  "settlePriceDropE9": "700000000",
+  "settleLiqDropE9": "600000000",
+  "settleWindowSlots": "1400",
+  "reduceOnlyStaleSlots": "1400",
+  "oiDepthFracE9": "30000000",
+  "oiPoolFracE9": "50000000",
+  "maxNetExposureE9": "300000000",
+  "maxProfitMult": "9",
+  "liqRewardE9": "5000000",
+  "minCollateralLamports": "50000000",
+  "maxCollateralLamports": "5000000000",
+  "maxActiveOiMarkets": "10"
+ },
+ "cases": [
+  {
+   "input": {
+    "side": "short",
+    "collateral": "834642752",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "15720105085939",
+    "poolEquity": "2744164082124",
+    "longNotional": "35683686339",
+    "shortNotional": "65602699118",
+    "poolAbsNetExposure": "460622269385"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "71605504988",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2289479546",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "12589948737607",
+    "poolEquity": "2986169455168",
+    "longNotional": "68733688248",
+    "shortNotional": "74674384477",
+    "poolAbsNetExposure": "210840948478"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "74634088281",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2305513342",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "10547791524321",
+    "poolEquity": "1542586836835",
+    "longNotional": "25932696269",
+    "shortNotional": "24951714985",
+    "poolAbsNetExposure": "189465714591"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "51196645572",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5260692479",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "11826072088775",
+    "poolEquity": "2734359921217",
+    "longNotional": "64049924752",
+    "shortNotional": "63230694339",
+    "poolAbsNetExposure": "174555722279"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "72668071308",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3014324154",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "16332920456338",
+    "poolEquity": "305886206708",
+    "longNotional": "16805386731",
+    "shortNotional": "39002208727",
+    "poolAbsNetExposure": "375475910596"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3368645682",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "4330280730992",
+    "poolEquity": "1755144611049",
+    "longNotional": "27753181839",
+    "shortNotional": "68214926579",
+    "poolAbsNetExposure": "478992352658"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "19542303973",
+   "maxCollateral": "2171367108"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5372031169",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "6203470844889",
+    "poolEquity": "2901565886926",
+    "longNotional": "69810396103",
+    "shortNotional": "78361738770",
+    "poolAbsNetExposure": "147610756500"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "66716555576",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1001771119",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "3879994541614",
+    "poolEquity": "1824185154517",
+    "longNotional": "74746777287",
+    "shortNotional": "61132688692",
+    "poolAbsNetExposure": "285845114022"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "30076569033",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5255223236",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "15270739531958",
+    "poolEquity": "1667660493621",
+    "longNotional": "23887496671",
+    "shortNotional": "51670620044",
+    "poolAbsNetExposure": "257106446846"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "59495528010",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "755578714",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "17983541430308",
+    "poolEquity": "2295655393259",
+    "longNotional": "41508406548",
+    "shortNotional": "29930853076",
+    "poolAbsNetExposure": "186664905390"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "73274363114",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4508652207",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "12736224429107",
+    "poolEquity": "1758001340029",
+    "longNotional": "43128294525",
+    "shortNotional": "7771049687",
+    "poolAbsNetExposure": "152134945879"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "44771772476",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "901183342",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "1625636249330",
+    "poolEquity": "813394724048",
+    "longNotional": "57736216587",
+    "shortNotional": "64951012258",
+    "poolAbsNetExposure": "299324332461"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5463156818",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "18192747740286",
+    "poolEquity": "2957196505511",
+    "longNotional": "91359528979",
+    "shortNotional": "59477184112",
+    "poolAbsNetExposure": "302592296338"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "88382641163",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3469147294",
+    "leverage": "4",
+    "lMax": "5",
+    "depthSafe": "701384233637",
+    "poolEquity": "701691594523",
+    "longNotional": "28507670294",
+    "shortNotional": "76134203291",
+    "poolAbsNetExposure": "340366445351"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1612806725",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "18063902499971",
+    "poolEquity": "2128752888310",
+    "longNotional": "26556128024",
+    "shortNotional": "52675903803",
+    "poolAbsNetExposure": "246817339331"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "79881516391",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4423413419",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "13047383395132",
+    "poolEquity": "840262433618",
+    "longNotional": "47358160934",
+    "shortNotional": "49450765095",
+    "poolAbsNetExposure": "417120914706"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1328291566",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "14827260983798",
+    "poolEquity": "199028082444",
+    "longNotional": "38216530913",
+    "shortNotional": "29784037432",
+    "poolAbsNetExposure": "327009651264"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5618114573",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "8036072283463",
+    "poolEquity": "2769639763133",
+    "longNotional": "61577128988",
+    "shortNotional": "43714653050",
+    "poolAbsNetExposure": "400697443481"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "94767335106",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2237609703",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "19773706840995",
+    "poolEquity": "2605349953956",
+    "longNotional": "93133559634",
+    "shortNotional": "25977359555",
+    "poolAbsNetExposure": "128072522086"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "104290138142",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2548553450",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "10247519211156",
+    "poolEquity": "489954256534",
+    "longNotional": "94156616434",
+    "shortNotional": "93884140507",
+    "poolAbsNetExposure": "151081054489"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5012896169",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "3344722427157",
+    "poolEquity": "2426707126943",
+    "longNotional": "33833955675",
+    "shortNotional": "30083473333",
+    "poolAbsNetExposure": "446467728023"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "70258199481",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4676702043",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "9706666572139",
+    "poolEquity": "1382713309549",
+    "longNotional": "49037162966",
+    "shortNotional": "52406036164",
+    "poolAbsNetExposure": "325826645557"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "20098502511",
+   "maxCollateral": "2233166945"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4443296243",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "11310259335673",
+    "poolEquity": "1837832148262",
+    "longNotional": "6802545892",
+    "shortNotional": "37198865996",
+    "poolAbsNetExposure": "500739833296"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "85089061521",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "448023730",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "7024710494879",
+    "poolEquity": "884493531127",
+    "longNotional": "97135796736",
+    "shortNotional": "48212509325",
+    "poolAbsNetExposure": "488887081916"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1331626175",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "19801085053019",
+    "poolEquity": "308137243489",
+    "longNotional": "57714995617",
+    "shortNotional": "51292544953",
+    "poolAbsNetExposure": "367134020863"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4311811683",
+    "leverage": "5",
+    "lMax": "5",
+    "depthSafe": "1382028321615",
+    "poolEquity": "2740974860358",
+    "longNotional": "45416785601",
+    "shortNotional": "98022704565",
+    "poolAbsNetExposure": "277048224974"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4876696460",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "14733301644904",
+    "poolEquity": "2307742165806",
+    "longNotional": "37017387243",
+    "shortNotional": "13884163344",
+    "poolAbsNetExposure": "509502293842"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "78369721047",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3323324051",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "18506091424252",
+    "poolEquity": "2738461611324",
+    "longNotional": "93544317858",
+    "shortNotional": "22556778563",
+    "poolAbsNetExposure": "429507522081"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "114366302003",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "967011517",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "15270037721867",
+    "poolEquity": "222116436599",
+    "longNotional": "14092519843",
+    "shortNotional": "66577226433",
+    "poolAbsNetExposure": "456969797978"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4407833267",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "14875413906408",
+    "poolEquity": "484706605867",
+    "longNotional": "84811206537",
+    "shortNotional": "12385287604",
+    "poolAbsNetExposure": "248421448083"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "784885936",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "12367625596848",
+    "poolEquity": "2021982950919",
+    "longNotional": "48183496878",
+    "shortNotional": "64191378237",
+    "poolAbsNetExposure": "322760291525"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "52915650667",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4189646674",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "7969268339058",
+    "poolEquity": "2528846061762",
+    "longNotional": "84771509039",
+    "shortNotional": "3479808817",
+    "poolAbsNetExposure": "318390066053"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "122962494271",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3148282039",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "7762955004887",
+    "poolEquity": "2770087593432",
+    "longNotional": "38593267710",
+    "shortNotional": "77364106452",
+    "poolAbsNetExposure": "139528892907"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "61140273219",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4839235108",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "7465050306200",
+    "poolEquity": "2294216034776",
+    "longNotional": "17231143426",
+    "shortNotional": "98335237916",
+    "poolAbsNetExposure": "305615218842"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "97479658312",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "908243790",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "5367189876365",
+    "poolEquity": "1944175636958",
+    "longNotional": "86883978540",
+    "shortNotional": "86507560985",
+    "poolAbsNetExposure": "187708803501"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "10324803307",
+   "maxCollateral": "2581200826"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4535901589",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "10433639083898",
+    "poolEquity": "75099250322",
+    "longNotional": "2931246171",
+    "shortNotional": "14632043848",
+    "poolAbsNetExposure": "93793149247"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4241789959",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "1589341073770",
+    "poolEquity": "1640118207334",
+    "longNotional": "36779503292",
+    "shortNotional": "45948795183",
+    "poolAbsNetExposure": "258411964927"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "10900728921",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5447300113",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "18453184774268",
+    "poolEquity": "1406940719257",
+    "longNotional": "25348359318",
+    "shortNotional": "79285370836",
+    "poolAbsNetExposure": "256498256068"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "44998676644",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5945638909",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "10501650874615",
+    "poolEquity": "1768728552651",
+    "longNotional": "61451338351",
+    "shortNotional": "97457462281",
+    "poolAbsNetExposure": "480453663541"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "26985089281",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2375219493",
+    "leverage": "9",
+    "lMax": "3",
+    "depthSafe": "258928521681",
+    "poolEquity": "1755896152822",
+    "longNotional": "76977174527",
+    "shortNotional": "52886144669",
+    "poolAbsNetExposure": "159705936793"
+   },
+   "ok": false,
+   "error": "LeverageTooHigh",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2964274282",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "4931341712002",
+    "poolEquity": "2033052203635",
+    "longNotional": "5865849315",
+    "shortNotional": "44650410585",
+    "poolAbsNetExposure": "421321238442"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "95786760866",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2087815896",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "5083802550962",
+    "poolEquity": "406660640595",
+    "longNotional": "30401552062",
+    "shortNotional": "43954686668",
+    "poolAbsNetExposure": "174381088007"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3115710125",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "7487243451427",
+    "poolEquity": "1337997394083",
+    "longNotional": "12699858239",
+    "shortNotional": "54075724908",
+    "poolAbsNetExposure": "44466097018"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "12824144796",
+   "maxCollateral": "1832020685"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2893901394",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "6727109642385",
+    "poolEquity": "2367663132061",
+    "longNotional": "87905148931",
+    "shortNotional": "65214232269",
+    "poolAbsNetExposure": "435493004604"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "53168924334",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4445419571",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "19596961645373",
+    "poolEquity": "745958379837",
+    "longNotional": "60531642869",
+    "shortNotional": "74106215709",
+    "poolAbsNetExposure": "106222354838"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4833408745",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "13263165961861",
+    "poolEquity": "33504288745",
+    "longNotional": "60814446108",
+    "shortNotional": "2249614783",
+    "poolAbsNetExposure": "289026135765"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2866872754",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "7526767685628",
+    "poolEquity": "1122135575827",
+    "longNotional": "91477028028",
+    "shortNotional": "83540802473",
+    "poolAbsNetExposure": "168956319012"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5878505476",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "14169581421103",
+    "poolEquity": "1623201312944",
+    "longNotional": "17292345636",
+    "shortNotional": "54796356919",
+    "poolAbsNetExposure": "460759573071"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "26200820812",
+   "maxCollateral": "4366803468"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1370030008",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "9475706002118",
+    "poolEquity": "29375735203",
+    "longNotional": "2007758519",
+    "shortNotional": "49520863044",
+    "poolAbsNetExposure": "146126048888"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5558894813",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "8959282968303",
+    "poolEquity": "931137313573",
+    "longNotional": "44722013981",
+    "shortNotional": "37343489332",
+    "poolAbsNetExposure": "341132140836"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "7378524649",
+   "maxCollateral": "3689262324"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3522906765",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "8884176362349",
+    "poolEquity": "911404716195",
+    "longNotional": "30236337742",
+    "shortNotional": "36185865610",
+    "poolAbsNetExposure": "75827336022"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "15333898067",
+   "maxCollateral": "3833474516"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2249750196",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "13082708227344",
+    "poolEquity": "2201824563876",
+    "longNotional": "71917143643",
+    "shortNotional": "91768904751",
+    "poolAbsNetExposure": "282379719959"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "38174084550",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2711643166",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "7380771517722",
+    "poolEquity": "1472618058603",
+    "longNotional": "93830360029",
+    "shortNotional": "73506954176",
+    "poolAbsNetExposure": "412268056086"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3492215441",
+    "leverage": "2",
+    "lMax": "5",
+    "depthSafe": "501885043838",
+    "poolEquity": "958606838545",
+    "longNotional": "7517358390",
+    "shortNotional": "50083834624",
+    "poolAbsNetExposure": "457009493531"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1587821437",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "10921894883565",
+    "poolEquity": "934718156771",
+    "longNotional": "79555885583",
+    "shortNotional": "59381357618",
+    "poolAbsNetExposure": "226927702454"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5510502573",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "18445829736684",
+    "poolEquity": "244451521852",
+    "longNotional": "26275237499",
+    "shortNotional": "66784130300",
+    "poolAbsNetExposure": "184072782972"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3496530752",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "14058514936123",
+    "poolEquity": "2515503791794",
+    "longNotional": "8540608983",
+    "shortNotional": "48221720717",
+    "poolAbsNetExposure": "217009961740"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "77553468872",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3737198031",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "18956718030066",
+    "poolEquity": "773538014682",
+    "longNotional": "43427512543",
+    "shortNotional": "64019662341",
+    "poolAbsNetExposure": "103997994503"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3966658365",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "11464741507616",
+    "poolEquity": "755372098959",
+    "longNotional": "82353550082",
+    "shortNotional": "79354727292",
+    "poolAbsNetExposure": "287679703748"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4586971455",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "11017734949376",
+    "poolEquity": "695214504395",
+    "longNotional": "99897445088",
+    "shortNotional": "9964615096",
+    "poolAbsNetExposure": "432150013165"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2185601349",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "2571526829286",
+    "poolEquity": "1485476237941",
+    "longNotional": "85023124771",
+    "shortNotional": "24874625263",
+    "poolAbsNetExposure": "341468856914"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3652005335",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "14870120046015",
+    "poolEquity": "1680934708125",
+    "longNotional": "34887338137",
+    "shortNotional": "65257107255",
+    "poolAbsNetExposure": "199581977314"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "18789628151",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3869950395",
+    "leverage": "4",
+    "lMax": "5",
+    "depthSafe": "1474921293050",
+    "poolEquity": "377350300595",
+    "longNotional": "80294782715",
+    "shortNotional": "64141293651",
+    "poolAbsNetExposure": "80662241358"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "830367076",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "12731931191337",
+    "poolEquity": "657519620173",
+    "longNotional": "32052964377",
+    "shortNotional": "29895389475",
+    "poolAbsNetExposure": "276636950581"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5923957663",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "12460850028925",
+    "poolEquity": "2395982922585",
+    "longNotional": "22201984805",
+    "shortNotional": "22190067265",
+    "poolAbsNetExposure": "397929126749"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "97609078864",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2016580844",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "14818604403776",
+    "poolEquity": "2995373854713",
+    "longNotional": "38777625169",
+    "shortNotional": "4951203460",
+    "poolAbsNetExposure": "304223464983"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "144817489275",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2582538435",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "13666605663037",
+    "poolEquity": "19910841067",
+    "longNotional": "27397490264",
+    "shortNotional": "71912589153",
+    "poolAbsNetExposure": "346491430355"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4635014657",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "15275586756016",
+    "poolEquity": "2544395956844",
+    "longNotional": "28239608018",
+    "shortNotional": "37744221936",
+    "poolAbsNetExposure": "483827396297"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "89475575906",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4774062768",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "13754537174980",
+    "poolEquity": "2305454350658",
+    "longNotional": "21091899076",
+    "shortNotional": "37887283156",
+    "poolAbsNetExposure": "109936409309"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "94180818456",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2171526715",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "16971771038297",
+    "poolEquity": "1642232667714",
+    "longNotional": "71507851808",
+    "shortNotional": "32848149307",
+    "poolAbsNetExposure": "366048406421"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "10603781577",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "90408737",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "11763676797505",
+    "poolEquity": "1610162175778",
+    "longNotional": "47491047685",
+    "shortNotional": "12869544323",
+    "poolAbsNetExposure": "155288824222"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "67638564465",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3981193103",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "15111696562394",
+    "poolEquity": "2319034549694",
+    "longNotional": "25863136067",
+    "shortNotional": "11374273445",
+    "poolAbsNetExposure": "190360015930"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "90088591417",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2805566347",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "13028001414993",
+    "poolEquity": "2679030732536",
+    "longNotional": "88136648787",
+    "shortNotional": "59870119284",
+    "poolAbsNetExposure": "330431765545"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "45814887839",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3972899409",
+    "leverage": "2",
+    "lMax": "5",
+    "depthSafe": "443689671243",
+    "poolEquity": "72866282785",
+    "longNotional": "3295413976",
+    "shortNotional": "51596910990",
+    "poolAbsNetExposure": "293988166495"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "347900163",
+   "maxCollateral": "173950081"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1567052800",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "2845158853515",
+    "poolEquity": "957559818089",
+    "longNotional": "18338401995",
+    "shortNotional": "83003209508",
+    "poolAbsNetExposure": "468117033735"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5500172606",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "7546192323264",
+    "poolEquity": "2803001987598",
+    "longNotional": "25907051742",
+    "shortNotional": "98555480722",
+    "poolAbsNetExposure": "421743191310"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "41594618657",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "850368219",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "1571255304872",
+    "poolEquity": "738996326443",
+    "longNotional": "16756728396",
+    "shortNotional": "11039181123",
+    "poolAbsNetExposure": "196932083074"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "25910635199",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3107047976",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "3188287335970",
+    "poolEquity": "2453319965928",
+    "longNotional": "85997979593",
+    "shortNotional": "77700957039",
+    "poolAbsNetExposure": "356021952535"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "9650640486",
+   "maxCollateral": "4825320243"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5745978387",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "11684172815230",
+    "poolEquity": "895484101583",
+    "longNotional": "20360507169",
+    "shortNotional": "43973798883",
+    "poolAbsNetExposure": "331281125876"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5574809362",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "6751955997407",
+    "poolEquity": "1174497587409",
+    "longNotional": "33400283421",
+    "shortNotional": "71059360798",
+    "poolAbsNetExposure": "183548478141"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "25324595949",
+   "maxCollateral": "3165574493"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4860495214",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "12274811204699",
+    "poolEquity": "1937345383473",
+    "longNotional": "39040507227",
+    "shortNotional": "96655308983",
+    "poolAbsNetExposure": "387056244757"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "211960190",
+   "maxCollateral": "211960190"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1867197717",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "5683472975685",
+    "poolEquity": "2715680363172",
+    "longNotional": "35544502543",
+    "shortNotional": "32778225581",
+    "poolAbsNetExposure": "5147739893"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "100239515615",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3663600056",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "13885554328599",
+    "poolEquity": "32283596901",
+    "longNotional": "86629434880",
+    "shortNotional": "45415391130",
+    "poolAbsNetExposure": "318667967254"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3024401428",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "9489227552630",
+    "poolEquity": "66228995309",
+    "longNotional": "73844329743",
+    "shortNotional": "93213303007",
+    "poolAbsNetExposure": "215754167705"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2837751480",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "2515285000237",
+    "poolEquity": "466919165103",
+    "longNotional": "49214206677",
+    "shortNotional": "70554689829",
+    "poolAbsNetExposure": "265855316296"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "181283143",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "16736294797350",
+    "poolEquity": "562419607879",
+    "longNotional": "13963203529",
+    "shortNotional": "33143672124",
+    "poolAbsNetExposure": "439264862473"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "14157776864",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2540763625",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "8113249538710",
+    "poolEquity": "2081764629229",
+    "longNotional": "82517846401",
+    "shortNotional": "73031603837",
+    "poolAbsNetExposure": "492307400230"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "21570385060",
+   "maxCollateral": "4314077012"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5821558114",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "15495266707059",
+    "poolEquity": "328391180944",
+    "longNotional": "50054411536",
+    "shortNotional": "66247269105",
+    "poolAbsNetExposure": "505763493831"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3126573693",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "1996366983642",
+    "poolEquity": "901145010369",
+    "longNotional": "63312325568",
+    "shortNotional": "93442633934",
+    "poolAbsNetExposure": "471364634016"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3410139274",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "8142631516442",
+    "poolEquity": "827871549954",
+    "longNotional": "64191054662",
+    "shortNotional": "3900705955",
+    "poolAbsNetExposure": "474257620646"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "37492871542",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5243694896",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "3967335142861",
+    "poolEquity": "2111126906321",
+    "longNotional": "63137279995",
+    "shortNotional": "8030779970",
+    "poolAbsNetExposure": "123886039399"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "42419065321",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1246505959",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "2618925846047",
+    "poolEquity": "1787453116809",
+    "longNotional": "11045129766",
+    "shortNotional": "17860178566",
+    "poolAbsNetExposure": "304399944173"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "67522645615",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4198570828",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "15479132812241",
+    "poolEquity": "1013138540715",
+    "longNotional": "59968899474",
+    "shortNotional": "26052748520",
+    "poolAbsNetExposure": "79852405366"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3634804952",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "17434370237918",
+    "poolEquity": "2623862408713",
+    "longNotional": "19536014203",
+    "shortNotional": "92157798862",
+    "poolAbsNetExposure": "165104218970"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "39035321573",
+   "maxCollateral": "3903532157"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2812771999",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "3082348511469",
+    "poolEquity": "1644747471609",
+    "longNotional": "3511226447",
+    "shortNotional": "1671129996",
+    "poolAbsNetExposure": "342908570221"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "80566243584",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2587160393",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "5424878391563",
+    "poolEquity": "1798649238441",
+    "longNotional": "80340468133",
+    "shortNotional": "56371271074",
+    "poolAbsNetExposure": "376138043853"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "9591993789",
+   "maxCollateral": "1918398757"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4555446892",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "15821635913808",
+    "poolEquity": "891545768275",
+    "longNotional": "57780650780",
+    "shortNotional": "7344651177",
+    "poolAbsNetExposure": "111965766958"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "37232637236",
+   "maxCollateral": "3723263723"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2462498927",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "18496048032990",
+    "poolEquity": "2557905086811",
+    "longNotional": "45869143077",
+    "shortNotional": "77979483643",
+    "poolAbsNetExposure": "83233841276"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "82026111263",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "563023960",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "14447135093512",
+    "poolEquity": "327108614636",
+    "longNotional": "85043212940",
+    "shortNotional": "66487690829",
+    "poolAbsNetExposure": "460472245944"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4665562029",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "2631860336434",
+    "poolEquity": "1790606937335",
+    "longNotional": "57907856667",
+    "shortNotional": "10289923196",
+    "poolAbsNetExposure": "412087647131"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "21047953426",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3317720161",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "2775867352687",
+    "poolEquity": "2980475312495",
+    "longNotional": "2212423464",
+    "shortNotional": "7385693514",
+    "poolAbsNetExposure": "375911679052"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "75890327066",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2586431085",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "17513913318452",
+    "poolEquity": "2851953663355",
+    "longNotional": "36369427984",
+    "shortNotional": "43389707010",
+    "poolAbsNetExposure": "76342384435"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "99207976157",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5526854617",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "4805378113802",
+    "poolEquity": "477091788003",
+    "longNotional": "16364444322",
+    "shortNotional": "52396364738",
+    "poolAbsNetExposure": "109379976590"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3001456023",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "11495909476906",
+    "poolEquity": "1013785289308",
+    "longNotional": "91121279190",
+    "shortNotional": "58731060548",
+    "poolAbsNetExposure": "246478289665"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "357036580",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "10790249556362",
+    "poolEquity": "1734048545772",
+    "longNotional": "35898239084",
+    "shortNotional": "52405406278",
+    "poolAbsNetExposure": "398795299902"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "34297021010",
+   "maxCollateral": "3429702101"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2505985390",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "8372313648379",
+    "poolEquity": "2927253574981",
+    "longNotional": "97334590754",
+    "shortNotional": "67620865583",
+    "poolAbsNetExposure": "281774501403"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "78741813166",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2910251514",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "18571831018494",
+    "poolEquity": "2715997743283",
+    "longNotional": "99111121737",
+    "shortNotional": "53188360388",
+    "poolAbsNetExposure": "296001519298"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "36688765427",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "208025260",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "17202697657490",
+    "poolEquity": "1891373464155",
+    "longNotional": "36465862399",
+    "shortNotional": "4580962050",
+    "poolAbsNetExposure": "527797405964"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "39614633282",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2049021138",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "2258928199873",
+    "poolEquity": "2372690915881",
+    "longNotional": "18066892505",
+    "shortNotional": "26398345621",
+    "poolAbsNetExposure": "354016220488"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "49700953491",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5524401247",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "18364433087633",
+    "poolEquity": "255219443170",
+    "longNotional": "3314308470",
+    "shortNotional": "93905461884",
+    "poolAbsNetExposure": "107668065325"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "745559560",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "12817975009585",
+    "poolEquity": "2393581049022",
+    "longNotional": "37523254391",
+    "shortNotional": "80471864160",
+    "poolAbsNetExposure": "235672492434"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "39207188291",
+   "maxCollateral": "4356354254"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5429306232",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "18882965753385",
+    "poolEquity": "1468814681685",
+    "longNotional": "62693246913",
+    "shortNotional": "74628145274",
+    "poolAbsNetExposure": "24140938031"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4266294246",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "4156051458222",
+    "poolEquity": "836282613346",
+    "longNotional": "31064589153",
+    "shortNotional": "48716087284",
+    "poolAbsNetExposure": "27022072995"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5632492460",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "12567967166196",
+    "poolEquity": "1020385891469",
+    "longNotional": "36565694016",
+    "shortNotional": "22028405402",
+    "poolAbsNetExposure": "89764491652"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "14453600557",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4156621171",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "6538060962124",
+    "poolEquity": "2434611044804",
+    "longNotional": "7266577164",
+    "shortNotional": "13762997966",
+    "poolAbsNetExposure": "399579914040"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "114463975076",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "587912389",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "1869241222246",
+    "poolEquity": "2677852707841",
+    "longNotional": "37404413446",
+    "shortNotional": "13758245978",
+    "poolAbsNetExposure": "231280032026"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "42318990689",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3827985016",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "14729404415661",
+    "poolEquity": "413394739230",
+    "longNotional": "10661737656",
+    "shortNotional": "23774321193",
+    "poolAbsNetExposure": "279549277933"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3899127310",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "4963295001367",
+    "poolEquity": "401572508201",
+    "longNotional": "78100373351",
+    "shortNotional": "23403245074",
+    "poolAbsNetExposure": "426676988367"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1160585006",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "13422836484954",
+    "poolEquity": "163836874435",
+    "longNotional": "45843289799",
+    "shortNotional": "9828444945",
+    "poolAbsNetExposure": "368186717054"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2160917011",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "13118502179680",
+    "poolEquity": "1471467291661",
+    "longNotional": "15505897119",
+    "shortNotional": "94658111738",
+    "poolAbsNetExposure": "87364077614"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1697668696",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "12598081661972",
+    "poolEquity": "2045443853332",
+    "longNotional": "74654760903",
+    "shortNotional": "14447274880",
+    "poolAbsNetExposure": "386088119489"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "27617431763",
+   "maxCollateral": "3452178970"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3589298730",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "17850840682048",
+    "poolEquity": "1813621012203",
+    "longNotional": "53898385813",
+    "shortNotional": "84674772599",
+    "poolAbsNetExposure": "210604036643"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "36782664797",
+   "maxCollateral": "3678266479"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2905552728",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "19120328079214",
+    "poolEquity": "1636307273458",
+    "longNotional": "90448483754",
+    "shortNotional": "54614637653",
+    "poolAbsNetExposure": "290556603656"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "27200726019",
+   "maxCollateral": "3885818002"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1192579489",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "19135283334503",
+    "poolEquity": "967794050810",
+    "longNotional": "38463147565",
+    "shortNotional": "12723030400",
+    "poolAbsNetExposure": "129320935104"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "9926554975",
+   "maxCollateral": "1654425829"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4565655694",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "9982317276360",
+    "poolEquity": "267306795715",
+    "longNotional": "83396651114",
+    "shortNotional": "39913406143",
+    "poolAbsNetExposure": "239252489611"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4740329797",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "2254115364120",
+    "poolEquity": "1501095599869",
+    "longNotional": "12806471303",
+    "shortNotional": "78891434966",
+    "poolAbsNetExposure": "476804088538"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "54816989620",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4826879748",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "15418380057454",
+    "poolEquity": "2025654206313",
+    "longNotional": "76164684199",
+    "shortNotional": "44585776282",
+    "poolAbsNetExposure": "161116426669"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "56696934033",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1442759105",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "2066477015720",
+    "poolEquity": "2118533040429",
+    "longNotional": "9032799606",
+    "shortNotional": "54192711722",
+    "poolAbsNetExposure": "283021092702"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "7801598749",
+   "maxCollateral": "780159874"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3409315662",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "18526152153036",
+    "poolEquity": "1387215396876",
+    "longNotional": "33673182085",
+    "shortNotional": "45572747820",
+    "poolAbsNetExposure": "74655950821"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "35687587758",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2373357059",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "17389660554526",
+    "poolEquity": "42159831499",
+    "longNotional": "42150773825",
+    "shortNotional": "43548774182",
+    "poolAbsNetExposure": "202199782126"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2816210947",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "4489490543243",
+    "poolEquity": "626142550629",
+    "longNotional": "56672233958",
+    "shortNotional": "43645324860",
+    "poolAbsNetExposure": "288058732644"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "435711250",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "18746849463286",
+    "poolEquity": "69906513205",
+    "longNotional": "91255894858",
+    "shortNotional": "803443186",
+    "poolAbsNetExposure": "411996135135"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5472731894",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "4950753795203",
+    "poolEquity": "897973927842",
+    "longNotional": "80226736796",
+    "shortNotional": "39189749797",
+    "poolAbsNetExposure": "53796801917"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2110253208",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "3915676909485",
+    "poolEquity": "2445927178946",
+    "longNotional": "48365281843",
+    "shortNotional": "7730365433",
+    "poolAbsNetExposure": "520026474896"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "109739941851",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3899627691",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "17899500587696",
+    "poolEquity": "1437477021667",
+    "longNotional": "55009596594",
+    "shortNotional": "15710516025",
+    "poolAbsNetExposure": "447385371893"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "56163335058",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1657897708",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "7053754215092",
+    "poolEquity": "352640908504",
+    "longNotional": "98534576947",
+    "shortNotional": "6412943371",
+    "poolAbsNetExposure": "276718336677"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4155283379",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "6426353536527",
+    "poolEquity": "1009919737726",
+    "longNotional": "22949000537",
+    "shortNotional": "44189051781",
+    "poolAbsNetExposure": "242601175435"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "6306935105",
+   "maxCollateral": "3153467552"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2814402020",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "15631403217901",
+    "poolEquity": "2283388347037",
+    "longNotional": "38657431144",
+    "shortNotional": "80792340061",
+    "poolAbsNetExposure": "177316285420"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "75511986207",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3003150731",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "16998931735280",
+    "poolEquity": "1001299873512",
+    "longNotional": "90819736553",
+    "shortNotional": "53385750176",
+    "poolAbsNetExposure": "289793700188"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5140231551",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "9802431222417",
+    "poolEquity": "920503448650",
+    "longNotional": "5886421050",
+    "shortNotional": "79701735975",
+    "poolAbsNetExposure": "220115562690"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "40138751382",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "36424446",
+    "leverage": "4",
+    "lMax": "5",
+    "depthSafe": "491946401764",
+    "poolEquity": "1255460190900",
+    "longNotional": "18275264621",
+    "shortNotional": "75118743583",
+    "poolAbsNetExposure": "145468294576"
+   },
+   "ok": false,
+   "error": "BelowMinCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1894221939",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "15666884566776",
+    "poolEquity": "1905452002063",
+    "longNotional": "94073459328",
+    "shortNotional": "74844994526",
+    "poolAbsNetExposure": "490760348907"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "1199140775",
+   "maxCollateral": "1199140775"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4796120566",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "7065823018423",
+    "poolEquity": "2816650547110",
+    "longNotional": "27426135446",
+    "shortNotional": "95365166812",
+    "poolAbsNetExposure": "372075889815"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "45467360543",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4237894807",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "12092366627384",
+    "poolEquity": "758956212138",
+    "longNotional": "20798005337",
+    "shortNotional": "38220357620",
+    "poolAbsNetExposure": "338469940225"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5069064979",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "3798450167827",
+    "poolEquity": "2550177324816",
+    "longNotional": "22291686966",
+    "shortNotional": "2633640527",
+    "poolAbsNetExposure": "109641849535"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "111319864507",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3358123276",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "14566269093977",
+    "poolEquity": "2788367928322",
+    "longNotional": "17420471458",
+    "shortNotional": "78366096561",
+    "poolAbsNetExposure": "278198359901"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "121997924958",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3051782751",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "16684167366135",
+    "poolEquity": "1625216468436",
+    "longNotional": "6356289556",
+    "shortNotional": "12417608157",
+    "poolAbsNetExposure": "147581953111"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "74904533865",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1609440195",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "19571850124356",
+    "poolEquity": "1216652462853",
+    "longNotional": "50269585347",
+    "shortNotional": "75937733817",
+    "poolAbsNetExposure": "471668292338"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "10563037795",
+   "maxCollateral": "2112607559"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "733191003",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "13022850683505",
+    "poolEquity": "255224538527",
+    "longNotional": "20711085758",
+    "shortNotional": "4975128435",
+    "poolAbsNetExposure": "242058063566"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1005047888",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "13841485791290",
+    "poolEquity": "1658771240253",
+    "longNotional": "42635301031",
+    "shortNotional": "61163677162",
+    "poolAbsNetExposure": "243367920387"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "21774884850",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5887815445",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "4981195171873",
+    "poolEquity": "568219482030",
+    "longNotional": "90914215001",
+    "shortNotional": "29377598842",
+    "poolAbsNetExposure": "482501119359"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4665462541",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "3487280276697",
+    "poolEquity": "1690724951436",
+    "longNotional": "30310919393",
+    "shortNotional": "6770619762",
+    "poolAbsNetExposure": "82978458652"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "77765627809",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "690029698",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "8328474188426",
+    "poolEquity": "1168601289336",
+    "longNotional": "73651710240",
+    "shortNotional": "40354196642",
+    "poolAbsNetExposure": "286784239081"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3586090282",
+    "leverage": "4",
+    "lMax": "5",
+    "depthSafe": "527089608031",
+    "poolEquity": "979570459266",
+    "longNotional": "9430053593",
+    "shortNotional": "68986355412",
+    "poolAbsNetExposure": "427905430431"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "6382634647",
+   "maxCollateral": "1595658661"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5425613618",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "16097470431678",
+    "poolEquity": "2098094413201",
+    "longNotional": "36950145033",
+    "shortNotional": "36356140122",
+    "poolAbsNetExposure": "196394112065"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "67954575627",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2273759249",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "19450932383475",
+    "poolEquity": "402769923856",
+    "longNotional": "59484083030",
+    "shortNotional": "26023137958",
+    "poolAbsNetExposure": "290938090337"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "633903346",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "10966527305224",
+    "poolEquity": "357303246868",
+    "longNotional": "22280984396",
+    "shortNotional": "5240511494",
+    "poolAbsNetExposure": "386374012340"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "12624650849",
+   "maxCollateral": "1578081356"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "374682278",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "17469400103347",
+    "poolEquity": "1026921925495",
+    "longNotional": "99493020050",
+    "shortNotional": "47774551821",
+    "poolAbsNetExposure": "348547008054"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4874562274",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "10997333258939",
+    "poolEquity": "228840970941",
+    "longNotional": "52781487019",
+    "shortNotional": "52281271780",
+    "poolAbsNetExposure": "20309299200"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "2584640563",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "19962711628203",
+    "poolEquity": "2225653037337",
+    "longNotional": "54809005956",
+    "shortNotional": "20829943003",
+    "poolAbsNetExposure": "457204557638"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "56473645910",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3333905121",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "7508903315208",
+    "poolEquity": "2872444918276",
+    "longNotional": "38081786022",
+    "shortNotional": "98065135977",
+    "poolAbsNetExposure": "212398632534"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "45557109936",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3164948036",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "13839119680052",
+    "poolEquity": "432404565939",
+    "longNotional": "80078983735",
+    "shortNotional": "60096009369",
+    "poolAbsNetExposure": "285265499345"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "4916292911",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "16648459412136",
+    "poolEquity": "2162969627032",
+    "longNotional": "15781629309",
+    "shortNotional": "25121623758",
+    "poolAbsNetExposure": "334645199034"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "92366852042",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "840726599",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "6164219735439",
+    "poolEquity": "885890200357",
+    "longNotional": "89740853268",
+    "shortNotional": "68784898168",
+    "poolAbsNetExposure": "408592356945"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "179673352",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "7112898366432",
+    "poolEquity": "2508023092465",
+    "longNotional": "79112388525",
+    "shortNotional": "1830910164",
+    "poolAbsNetExposure": "368734752416"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "123570244459",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "242039717",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "12200362491872",
+    "poolEquity": "530788970653",
+    "longNotional": "54861963537",
+    "shortNotional": "57750331206",
+    "poolAbsNetExposure": "46050964922"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "306106575",
+    "leverage": "9",
+    "lMax": "10",
+    "depthSafe": "15836716581246",
+    "poolEquity": "1571371990916",
+    "longNotional": "82890098598",
+    "shortNotional": "17646404952",
+    "poolAbsNetExposure": "561321970655"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "60922194593",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3998194269",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "7583226940905",
+    "poolEquity": "2492910257579",
+    "longNotional": "16712265837",
+    "shortNotional": "44120900550",
+    "poolAbsNetExposure": "132341646299"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "107933247041",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5041071416",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "3740424585826",
+    "poolEquity": "1236005276712",
+    "longNotional": "98809341894",
+    "shortNotional": "96138753132",
+    "poolAbsNetExposure": "484018007720"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3673494977",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "11549354035857",
+    "poolEquity": "1151298659940",
+    "longNotional": "23331342291",
+    "shortNotional": "52157545346",
+    "poolAbsNetExposure": "76942142683"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "5407387651",
+   "maxCollateral": "901231275"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4964318031",
+    "leverage": "1",
+    "lMax": "10",
+    "depthSafe": "17048784629259",
+    "poolEquity": "1796435326397",
+    "longNotional": "24727270679",
+    "shortNotional": "57302568594",
+    "poolAbsNetExposure": "486891077977"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "32519197725",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1699798224",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "3441807674540",
+    "poolEquity": "570867105374",
+    "longNotional": "40364029682",
+    "shortNotional": "59626369783",
+    "poolAbsNetExposure": "373411828266"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3395230027",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "6731877726082",
+    "poolEquity": "1106455311484",
+    "longNotional": "10059480765",
+    "shortNotional": "13496127098",
+    "poolAbsNetExposure": "50442942668"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "45263284809",
+   "maxCollateral": "4526328480"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3476557889",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "13455732155618",
+    "poolEquity": "2010370540137",
+    "longNotional": "16252282822",
+    "shortNotional": "50071562177",
+    "poolAbsNetExposure": "352512732545"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "50446964829",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2436048838",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "13328599426011",
+    "poolEquity": "1100441637328",
+    "longNotional": "79095632093",
+    "shortNotional": "60700384795",
+    "poolAbsNetExposure": "143835793182"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "611176028",
+    "leverage": "7",
+    "lMax": "10",
+    "depthSafe": "9231817854591",
+    "poolEquity": "399950964858",
+    "longNotional": "81285553545",
+    "shortNotional": "93475825927",
+    "poolAbsNetExposure": "228245429614"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3595639418",
+    "leverage": "10",
+    "lMax": "5",
+    "depthSafe": "1292986777561",
+    "poolEquity": "288432844769",
+    "longNotional": "91694396173",
+    "shortNotional": "35943282212",
+    "poolAbsNetExposure": "479791619363"
+   },
+   "ok": false,
+   "error": "LeverageTooHigh",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3823033147",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "6926474676165",
+    "poolEquity": "1771036780424",
+    "longNotional": "68384524929",
+    "shortNotional": "80889871316",
+    "poolAbsNetExposure": "438100205863"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "7661967705",
+   "maxCollateral": "957745963"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1393451645",
+    "leverage": "4",
+    "lMax": "10",
+    "depthSafe": "12092519016411",
+    "poolEquity": "172659612684",
+    "longNotional": "9404190370",
+    "shortNotional": "38532139981",
+    "poolAbsNetExposure": "474248284909"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2380582866",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "6632635575233",
+    "poolEquity": "2318654129361",
+    "longNotional": "44998826907",
+    "shortNotional": "4617654950",
+    "poolAbsNetExposure": "417642759935"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "111315051518",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5376823911",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "18131488248674",
+    "poolEquity": "2160152573172",
+    "longNotional": "74146806115",
+    "shortNotional": "44797859143",
+    "poolAbsNetExposure": "477177293834"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "33860822543",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3836702183",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "3068787314979",
+    "poolEquity": "1422799222203",
+    "longNotional": "21537644749",
+    "shortNotional": "34723953244",
+    "poolAbsNetExposure": "164989953996"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "49602316361",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2198188501",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "1524485608532",
+    "poolEquity": "1379697543909",
+    "longNotional": "43352915182",
+    "shortNotional": "23337813228",
+    "poolAbsNetExposure": "40503251293"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "22396755027",
+   "maxCollateral": "2799594378"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "89553107",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "14825281877762",
+    "poolEquity": "519190654003",
+    "longNotional": "10029953571",
+    "shortNotional": "32664852007",
+    "poolAbsNetExposure": "328305108199"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3460886290",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "2500015347028",
+    "poolEquity": "875820806603",
+    "longNotional": "68399945399",
+    "shortNotional": "82613913974",
+    "poolAbsNetExposure": "84555948904"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "3118552848",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "5921223926120",
+    "poolEquity": "724297035208",
+    "longNotional": "39009637718",
+    "shortNotional": "26476699300",
+    "poolAbsNetExposure": "509539973532"
+   },
+   "ok": false,
+   "error": "SideFull",
+   "maxNotional": "9738152460",
+   "maxCollateral": "1623025410"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1075511115",
+    "leverage": "9",
+    "lMax": "3",
+    "depthSafe": "161666107912",
+    "poolEquity": "534369091018",
+    "longNotional": "57020499532",
+    "shortNotional": "74741575681",
+    "poolAbsNetExposure": "382490806015"
+   },
+   "ok": false,
+   "error": "LeverageTooHigh",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3155295527",
+    "leverage": "9",
+    "lMax": "5",
+    "depthSafe": "946434600442",
+    "poolEquity": "1917889472964",
+    "longNotional": "27694698760",
+    "shortNotional": "4429505927",
+    "poolAbsNetExposure": "48430653596"
+   },
+   "ok": false,
+   "error": "LeverageTooHigh",
+   "maxNotional": "698339253",
+   "maxCollateral": "77593250"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5894944941",
+    "leverage": "6",
+    "lMax": "10",
+    "depthSafe": "15507933676325",
+    "poolEquity": "2840953730848",
+    "longNotional": "2341270557",
+    "shortNotional": "77620914389",
+    "poolAbsNetExposure": "245062235715"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "64426772153",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "2203592271",
+    "leverage": "7",
+    "lMax": "3",
+    "depthSafe": "157550306238",
+    "poolEquity": "82773448641",
+    "longNotional": "25885079213",
+    "shortNotional": "51687748670",
+    "poolAbsNetExposure": "523969991615"
+   },
+   "ok": false,
+   "error": "LeverageTooHigh",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3129973503",
+    "leverage": "1",
+    "lMax": "5",
+    "depthSafe": "1302556286401",
+    "poolEquity": "2833058012377",
+    "longNotional": "3084849438",
+    "shortNotional": "46559788052",
+    "poolAbsNetExposure": "49988768142"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "35991839154",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1325080735",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "1559119963390",
+    "poolEquity": "802965022798",
+    "longNotional": "35854639066",
+    "shortNotional": "65360170026",
+    "poolAbsNetExposure": "310758277518"
+   },
+   "ok": false,
+   "error": "PoolTooThin",
+   "maxNotional": "4293612073",
+   "maxCollateral": "429361207"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "4340920562",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "8328502430912",
+    "poolEquity": "1615700046536",
+    "longNotional": "39105572755",
+    "shortNotional": "39891948289",
+    "poolAbsNetExposure": "310236152591"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "40893054037",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "3409049366",
+    "leverage": "10",
+    "lMax": "10",
+    "depthSafe": "8436489938394",
+    "poolEquity": "2798301264202",
+    "longNotional": "77226007194",
+    "shortNotional": "27058095176",
+    "poolAbsNetExposure": "289905414144"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "62689056016",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "5054254828",
+    "leverage": "8",
+    "lMax": "10",
+    "depthSafe": "17354384481675",
+    "poolEquity": "518558234172",
+    "longNotional": "36831087508",
+    "shortNotional": "38968214854",
+    "poolAbsNetExposure": "259101743113"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5274477195",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "7760676850888",
+    "poolEquity": "190090150152",
+    "longNotional": "13927999815",
+    "shortNotional": "5332532999",
+    "poolAbsNetExposure": "87035062564"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "5732115620",
+    "leverage": "3",
+    "lMax": "10",
+    "depthSafe": "19292159456130",
+    "poolEquity": "2348621695622",
+    "longNotional": "27844757732",
+    "shortNotional": "50315716538",
+    "poolAbsNetExposure": "312090196807"
+   },
+   "ok": false,
+   "error": "AboveMaxCollateral",
+   "maxNotional": "89586327049",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "short",
+    "collateral": "1200918004",
+    "leverage": "2",
+    "lMax": "10",
+    "depthSafe": "10192083858844",
+    "poolEquity": "2828065036571",
+    "longNotional": "85156679044",
+    "shortNotional": "42706274457",
+    "poolAbsNetExposure": "514539641186"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "98696977371",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1649312742",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "17596169015072",
+    "poolEquity": "2675621334423",
+    "longNotional": "57786588346",
+    "shortNotional": "13767508334",
+    "poolAbsNetExposure": "482515913272"
+   },
+   "ok": true,
+   "error": null,
+   "maxNotional": "75994478375",
+   "maxCollateral": "5000000000"
+  },
+  {
+   "input": {
+    "side": "long",
+    "collateral": "1998626477",
+    "leverage": "5",
+    "lMax": "10",
+    "depthSafe": "8713130012254",
+    "poolEquity": "1710552313510",
+    "longNotional": "61154623978",
+    "shortNotional": "38400454447",
+    "poolAbsNetExposure": "522415337083"
+   },
+   "ok": false,
+   "error": "NetExposure",
+   "maxNotional": "0",
+   "maxCollateral": "0"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+export const metadata = { title: "Glossary" };
+
+# Glossary
+
+| Term | Meaning |
+|---|---|
+| Borrow fee | Hourly fee on open positions, set by pool utilization. Replaces funding. |
+| Epoch | Counter of the vault key. Each withdrawal moves the vault to the next epoch. |
+| Depth | Real SOL reserves of a token's PumpSwap pool. Sets leverage tiers and limits. |
+| Effective reserves (`Q_eff`) | Real plus virtual SOL reserves of a PumpSwap pool. Sets the price. |
+| Entry price | Average price at which a position was opened. |
+| Equity | Margin plus PnL, minus borrow and the estimated close fee. |
+| Impact fee | Extra fee on orders that are large compared with the pool's depth. |
+| Keeper | Anyone running the bot that fills orders, cranks prices and liquidates. |
+| Leverage | Notional divided by margin. Up to 3x, 5x or 10x by pool depth. |
+| Liquidation | Forced close when equity falls below the maintenance margin. |
+| Maintenance margin | `0.5 / L_max` of notional. |
+| Margin | SOL backing a position. |
+| Notional | Size of a position in SOL: margin times leverage at open. |
+| Open interest | Total notional of open positions on one side of a market. |
+| Profit cap | Maximum profit of a position: 9 times its margin. |
+| PumpSwap | The AMM where pump.fun tokens trade after leaving the bonding curve. |
+| Reduce only | A status or an order flag: positions can shrink or close, not grow. |
+| Request | A signed order waiting for a keeper to fill it. |
+| Settling | Status of a collapsed market: every position closes at the average price. |
+| Slot | Solana's unit of time, about 0.21 seconds today. |
+| `tLP` | Share token of the Thyris liquidity pool. |
+| Test funds | Paper trading with live prices and no transactions. |
+| TWAP | Time-weighted average price over the last 140 slots, about 30 seconds. |
+| Utilization | Locked notional divided by pool size. |
+| Vault | Your margin account on Solana. Withdrawals need a Winternitz signature. |
+| Winternitz signature | A one-time, hash-based signature used to withdraw from the vault. |

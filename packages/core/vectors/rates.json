@@ -1,0 +1,1833 @@
+{
+ "params": {
+  "feeBpsX10": "45",
+  "impactKE9": "100000000",
+  "impactMaxE9": "3000000",
+  "borrowBaseHE9": "20000",
+  "borrowSlopeHE9": "200000",
+  "feeToPoolE9": "700000000",
+  "twapWindowSlots": "140",
+  "maxDevE9": "30000000",
+  "staleSlots": "47",
+  "minDelaySlots": "2",
+  "requestTtlSlots": "140",
+  "listMinQuoteLamports": "120000000000",
+  "tier5xQuoteLamports": "400000000000",
+  "tier10xQuoteLamports": "1500000000000",
+  "reduceOnlyQuoteLamports": "60000000000",
+  "settlePriceDropE9": "700000000",
+  "settleLiqDropE9": "600000000",
+  "settleWindowSlots": "1400",
+  "reduceOnlyStaleSlots": "1400",
+  "oiDepthFracE9": "30000000",
+  "oiPoolFracE9": "50000000",
+  "maxNetExposureE9": "300000000",
+  "maxProfitMult": "9",
+  "liqRewardE9": "5000000",
+  "minCollateralLamports": "50000000",
+  "maxCollateralLamports": "5000000000",
+  "maxActiveOiMarkets": "10"
+ },
+ "cases": [
+  {
+   "notional": "74753983430",
+   "depth": "14527747700068",
+   "impactRateE9": "514561",
+   "locked": "152416761361",
+   "pool": "382097405434",
+   "utilizationE9": "398895044",
+   "borrowRateHE9": "99779"
+  },
+  {
+   "notional": "77908235511",
+   "depth": "37071676432385",
+   "impactRateE9": "210156",
+   "locked": "269073891737",
+   "pool": "688097036532",
+   "utilizationE9": "391040619",
+   "borrowRateHE9": "98208"
+  },
+  {
+   "notional": "17696374509",
+   "depth": "22436624046861",
+   "impactRateE9": "78873",
+   "locked": "155411671171",
+   "pool": "581296833561",
+   "utilizationE9": "267353376",
+   "borrowRateHE9": "73470"
+  },
+  {
+   "notional": "93817067548",
+   "depth": "24966852410803",
+   "impactRateE9": "375767",
+   "locked": "404753888610",
+   "pool": "134951353642",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "61188857578",
+   "depth": "24045474462996",
+   "impactRateE9": "254472",
+   "locked": "332506798278",
+   "pool": "481735798416",
+   "utilizationE9": "690226467",
+   "borrowRateHE9": "158045"
+  },
+  {
+   "notional": "50158541387",
+   "depth": "40824538985311",
+   "impactRateE9": "122864",
+   "locked": "108478403259",
+   "pool": "1586304882590",
+   "utilizationE9": "68384334",
+   "borrowRateHE9": "33676"
+  },
+  {
+   "notional": "15130555232",
+   "depth": "33300386857518",
+   "impactRateE9": "45437",
+   "locked": "798421420821",
+   "pool": "1879761254822",
+   "utilizationE9": "424746184",
+   "borrowRateHE9": "104949"
+  },
+  {
+   "notional": "41713337343",
+   "depth": "487674343888",
+   "impactRateE9": "3000000",
+   "locked": "696754479405",
+   "pool": "680319124509",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "88131325299",
+   "depth": "40815262568772",
+   "impactRateE9": "215928",
+   "locked": "552439108788",
+   "pool": "168120611904",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "16926000059",
+   "depth": "28341431329949",
+   "impactRateE9": "59722",
+   "locked": "25373911241",
+   "pool": "429824049244",
+   "utilizationE9": "59033251",
+   "borrowRateHE9": "31806"
+  },
+  {
+   "notional": "93919954855",
+   "depth": "29761798542467",
+   "impactRateE9": "315573",
+   "locked": "724076945845",
+   "pool": "1562318994043",
+   "utilizationE9": "463462934",
+   "borrowRateHE9": "112692"
+  },
+  {
+   "notional": "52619035568",
+   "depth": "36626575044609",
+   "impactRateE9": "143664",
+   "locked": "91868589022",
+   "pool": "1323303451103",
+   "utilizationE9": "69423675",
+   "borrowRateHE9": "33884"
+  },
+  {
+   "notional": "90254630807",
+   "depth": "34965636185984",
+   "impactRateE9": "258124",
+   "locked": "206307055161",
+   "pool": "995157577546",
+   "utilizationE9": "207310942",
+   "borrowRateHE9": "61462"
+  },
+  {
+   "notional": "44020000547",
+   "depth": "47107105519450",
+   "impactRateE9": "93447",
+   "locked": "786686969640",
+   "pool": "944690921245",
+   "utilizationE9": "832745347",
+   "borrowRateHE9": "186549"
+  },
+  {
+   "notional": "92391940821",
+   "depth": "41163845772635",
+   "impactRateE9": "224450",
+   "locked": "88153381577",
+   "pool": "1998085081072",
+   "utilizationE9": "44118932",
+   "borrowRateHE9": "28823"
+  },
+  {
+   "notional": "36823085043",
+   "depth": "22471564922622",
+   "impactRateE9": "163866",
+   "locked": "845167705492",
+   "pool": "1187477503355",
+   "utilizationE9": "711733656",
+   "borrowRateHE9": "162346"
+  },
+  {
+   "notional": "77436003714",
+   "depth": "37800334875038",
+   "impactRateE9": "204856",
+   "locked": "18880605433",
+   "pool": "242442018002",
+   "utilizationE9": "77876787",
+   "borrowRateHE9": "35575"
+  },
+  {
+   "notional": "94537297109",
+   "depth": "8351153547133",
+   "impactRateE9": "1132027",
+   "locked": "145819506890",
+   "pool": "860703253080",
+   "utilizationE9": "169419026",
+   "borrowRateHE9": "53883"
+  },
+  {
+   "notional": "26306060116",
+   "depth": "17380192582711",
+   "impactRateE9": "151357",
+   "locked": "673684302679",
+   "pool": "970123715601",
+   "utilizationE9": "694431330",
+   "borrowRateHE9": "158886"
+  },
+  {
+   "notional": "81001535676",
+   "depth": "47811508220716",
+   "impactRateE9": "169419",
+   "locked": "226745623495",
+   "pool": "1877715026642",
+   "utilizationE9": "120756142",
+   "borrowRateHE9": "44151"
+  },
+  {
+   "notional": "51624970256",
+   "depth": "23372913152151",
+   "impactRateE9": "220876",
+   "locked": "187679025858",
+   "pool": "77161469098",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "40784037144",
+   "depth": "31745472871384",
+   "impactRateE9": "128472",
+   "locked": "121981837965",
+   "pool": "1916300513645",
+   "utilizationE9": "63654858",
+   "borrowRateHE9": "32730"
+  },
+  {
+   "notional": "18630861029",
+   "depth": "22044022561650",
+   "impactRateE9": "84517",
+   "locked": "902693732046",
+   "pool": "1124498608283",
+   "utilizationE9": "802752200",
+   "borrowRateHE9": "180550"
+  },
+  {
+   "notional": "24276929736",
+   "depth": "46678525357537",
+   "impactRateE9": "52009",
+   "locked": "720292221329",
+   "pool": "1024047462152",
+   "utilizationE9": "703377771",
+   "borrowRateHE9": "160675"
+  },
+  {
+   "notional": "56767737637",
+   "depth": "10039376316904",
+   "impactRateE9": "565451",
+   "locked": "760737779512",
+   "pool": "604249926483",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "81545734691",
+   "depth": "16961545491723",
+   "impactRateE9": "480769",
+   "locked": "229352636949",
+   "pool": "892748602156",
+   "utilizationE9": "256906184",
+   "borrowRateHE9": "71381"
+  },
+  {
+   "notional": "94534901405",
+   "depth": "34877135864737",
+   "impactRateE9": "271052",
+   "locked": "240815251151",
+   "pool": "812156981049",
+   "utilizationE9": "296513182",
+   "borrowRateHE9": "79302"
+  },
+  {
+   "notional": "4196408146",
+   "depth": "12543940352470",
+   "impactRateE9": "33454",
+   "locked": "972480199824",
+   "pool": "853760698513",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "95908314660",
+   "depth": "49095486934633",
+   "impactRateE9": "195351",
+   "locked": "758908866720",
+   "pool": "38544734868",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "5826120908",
+   "depth": "42797591487689",
+   "impactRateE9": "13614",
+   "locked": "398300536199",
+   "pool": "857213701965",
+   "utilizationE9": "464645554",
+   "borrowRateHE9": "112929"
+  },
+  {
+   "notional": "82870379346",
+   "depth": "8493281914609",
+   "impactRateE9": "975717",
+   "locked": "584698567979",
+   "pool": "456817090311",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "52335542566",
+   "depth": "2496305448355",
+   "impactRateE9": "2096520",
+   "locked": "780560005642",
+   "pool": "453476680908",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "33145279272",
+   "depth": "40378819273805",
+   "impactRateE9": "82086",
+   "locked": "958034363681",
+   "pool": "806642035366",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "93059886306",
+   "depth": "348912619026",
+   "impactRateE9": "3000000",
+   "locked": "51921442354",
+   "pool": "543319770069",
+   "utilizationE9": "95563322",
+   "borrowRateHE9": "39112"
+  },
+  {
+   "notional": "20255402914",
+   "depth": "46832896110780",
+   "impactRateE9": "43251",
+   "locked": "718355151857",
+   "pool": "9171969941",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "54210844976",
+   "depth": "21161171017779",
+   "impactRateE9": "256181",
+   "locked": "304336185562",
+   "pool": "1064092714816",
+   "utilizationE9": "286005327",
+   "borrowRateHE9": "77201"
+  },
+  {
+   "notional": "26405250124",
+   "depth": "14130943130974",
+   "impactRateE9": "186862",
+   "locked": "192248935113",
+   "pool": "1842118406594",
+   "utilizationE9": "104362963",
+   "borrowRateHE9": "40872"
+  },
+  {
+   "notional": "23208671264",
+   "depth": "4550744189108",
+   "impactRateE9": "509998",
+   "locked": "726890454340",
+   "pool": "1748323238616",
+   "utilizationE9": "415764338",
+   "borrowRateHE9": "103152"
+  },
+  {
+   "notional": "14610124488",
+   "depth": "31084996712586",
+   "impactRateE9": "47001",
+   "locked": "691559832731",
+   "pool": "174127606999",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "39786399529",
+   "depth": "13434482727378",
+   "impactRateE9": "296152",
+   "locked": "137153998567",
+   "pool": "1699550970029",
+   "utilizationE9": "80700138",
+   "borrowRateHE9": "36140"
+  },
+  {
+   "notional": "60525284679",
+   "depth": "14703847161597",
+   "impactRateE9": "411629",
+   "locked": "757282917056",
+   "pool": "690062756086",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "78419038755",
+   "depth": "3831746676275",
+   "impactRateE9": "2046562",
+   "locked": "330065146806",
+   "pool": "12270382980",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "52267548568",
+   "depth": "14330066823709",
+   "impactRateE9": "364741",
+   "locked": "788989741996",
+   "pool": "764935138668",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "19326799234",
+   "depth": "14353707542043",
+   "impactRateE9": "134647",
+   "locked": "535430160156",
+   "pool": "1491071195084",
+   "utilizationE9": "359090942",
+   "borrowRateHE9": "91818"
+  },
+  {
+   "notional": "37266011686",
+   "depth": "7861916320149",
+   "impactRateE9": "474007",
+   "locked": "349581459416",
+   "pool": "1214085690823",
+   "utilizationE9": "287938044",
+   "borrowRateHE9": "77587"
+  },
+  {
+   "notional": "17879216387",
+   "depth": "5385915886542",
+   "impactRateE9": "331963",
+   "locked": "952870261138",
+   "pool": "1528053866627",
+   "utilizationE9": "623584208",
+   "borrowRateHE9": "144716"
+  },
+  {
+   "notional": "52757149454",
+   "depth": "35189233954568",
+   "impactRateE9": "149925",
+   "locked": "253672258076",
+   "pool": "104439132950",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "45001311800",
+   "depth": "29602207582944",
+   "impactRateE9": "152021",
+   "locked": "920097203347",
+   "pool": "287384062196",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "56590431245",
+   "depth": "9020535849398",
+   "impactRateE9": "627352",
+   "locked": "159955846527",
+   "pool": "1712942088321",
+   "utilizationE9": "93380767",
+   "borrowRateHE9": "38676"
+  },
+  {
+   "notional": "10776836576",
+   "depth": "48515063895557",
+   "impactRateE9": "22214",
+   "locked": "788547398734",
+   "pool": "1797446506030",
+   "utilizationE9": "438704237",
+   "borrowRateHE9": "107740"
+  },
+  {
+   "notional": "93589519333",
+   "depth": "17690505187788",
+   "impactRateE9": "529039",
+   "locked": "712002009014",
+   "pool": "1121572385539",
+   "utilizationE9": "634824838",
+   "borrowRateHE9": "146964"
+  },
+  {
+   "notional": "61727580387",
+   "depth": "45403037601555",
+   "impactRateE9": "135955",
+   "locked": "953739087085",
+   "pool": "1100420189067",
+   "utilizationE9": "866704461",
+   "borrowRateHE9": "193340"
+  },
+  {
+   "notional": "83171674958",
+   "depth": "49017419216599",
+   "impactRateE9": "169678",
+   "locked": "974085609198",
+   "pool": "216820181661",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "57865451210",
+   "depth": "49679241767070",
+   "impactRateE9": "116479",
+   "locked": "175692064014",
+   "pool": "287188338070",
+   "utilizationE9": "611766011",
+   "borrowRateHE9": "142353"
+  },
+  {
+   "notional": "96228184100",
+   "depth": "12656455075584",
+   "impactRateE9": "760310",
+   "locked": "473041371579",
+   "pool": "788254610150",
+   "utilizationE9": "600112407",
+   "borrowRateHE9": "140022"
+  },
+  {
+   "notional": "15819805559",
+   "depth": "33568317209760",
+   "impactRateE9": "47128",
+   "locked": "52491963490",
+   "pool": "647707644506",
+   "utilizationE9": "81042680",
+   "borrowRateHE9": "36208"
+  },
+  {
+   "notional": "72583261113",
+   "depth": "37796518113869",
+   "impactRateE9": "192037",
+   "locked": "837031680737",
+   "pool": "1775269839705",
+   "utilizationE9": "471495466",
+   "borrowRateHE9": "114299"
+  },
+  {
+   "notional": "32241665484",
+   "depth": "2990591432124",
+   "impactRateE9": "1078104",
+   "locked": "811376840171",
+   "pool": "1060099021213",
+   "utilizationE9": "765378350",
+   "borrowRateHE9": "173075"
+  },
+  {
+   "notional": "41121684792",
+   "depth": "33036980378972",
+   "impactRateE9": "124472",
+   "locked": "304335991874",
+   "pool": "1364700436722",
+   "utilizationE9": "223005711",
+   "borrowRateHE9": "64601"
+  },
+  {
+   "notional": "9684818903",
+   "depth": "12647408547112",
+   "impactRateE9": "76576",
+   "locked": "130467614843",
+   "pool": "1612870722920",
+   "utilizationE9": "80891551",
+   "borrowRateHE9": "36178"
+  },
+  {
+   "notional": "42817040318",
+   "depth": "7463541583415",
+   "impactRateE9": "573683",
+   "locked": "533965490122",
+   "pool": "764613665966",
+   "utilizationE9": "698346778",
+   "borrowRateHE9": "159669"
+  },
+  {
+   "notional": "10726946745",
+   "depth": "48486230479285",
+   "impactRateE9": "22124",
+   "locked": "863816732477",
+   "pool": "145831545182",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "28249867899",
+   "depth": "6029813925891",
+   "impactRateE9": "468504",
+   "locked": "707205754841",
+   "pool": "1388921984652",
+   "utilizationE9": "509176010",
+   "borrowRateHE9": "121835"
+  },
+  {
+   "notional": "72546685691",
+   "depth": "27854061875599",
+   "impactRateE9": "260453",
+   "locked": "906317163125",
+   "pool": "290664191969",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "89388507100",
+   "depth": "34627326696077",
+   "impactRateE9": "258145",
+   "locked": "607649036083",
+   "pool": "1396077031856",
+   "utilizationE9": "435254661",
+   "borrowRateHE9": "107050"
+  },
+  {
+   "notional": "87008395540",
+   "depth": "769064180818",
+   "impactRateE9": "3000000",
+   "locked": "433864481114",
+   "pool": "1483688756751",
+   "utilizationE9": "292422840",
+   "borrowRateHE9": "78484"
+  },
+  {
+   "notional": "22910659612",
+   "depth": "37685068102570",
+   "impactRateE9": "60796",
+   "locked": "643743362979",
+   "pool": "1701027606832",
+   "utilizationE9": "378443806",
+   "borrowRateHE9": "95688"
+  },
+  {
+   "notional": "4349766070",
+   "depth": "47518545429207",
+   "impactRateE9": "9154",
+   "locked": "365034336547",
+   "pool": "411267667627",
+   "utilizationE9": "887583355",
+   "borrowRateHE9": "197516"
+  },
+  {
+   "notional": "65710332325",
+   "depth": "37791063405623",
+   "impactRateE9": "173878",
+   "locked": "554707890900",
+   "pool": "815374681336",
+   "utilizationE9": "680310418",
+   "borrowRateHE9": "156062"
+  },
+  {
+   "notional": "84105657849",
+   "depth": "32115011940837",
+   "impactRateE9": "261889",
+   "locked": "641364177676",
+   "pool": "909358082793",
+   "utilizationE9": "705293316",
+   "borrowRateHE9": "161058"
+  },
+  {
+   "notional": "24867713787",
+   "depth": "45651111770784",
+   "impactRateE9": "54474",
+   "locked": "981235347548",
+   "pool": "1056621513056",
+   "utilizationE9": "928653576",
+   "borrowRateHE9": "205730"
+  },
+  {
+   "notional": "76920534150",
+   "depth": "22971616574525",
+   "impactRateE9": "334851",
+   "locked": "7270469316",
+   "pool": "461989055318",
+   "utilizationE9": "15737319",
+   "borrowRateHE9": "23147"
+  },
+  {
+   "notional": "81423499496",
+   "depth": "48818397576287",
+   "impactRateE9": "166789",
+   "locked": "143813773187",
+   "pool": "244375536209",
+   "utilizationE9": "588494967",
+   "borrowRateHE9": "137698"
+  },
+  {
+   "notional": "98687975681",
+   "depth": "18401106263319",
+   "impactRateE9": "536316",
+   "locked": "655132890795",
+   "pool": "1559841575569",
+   "utilizationE9": "419999633",
+   "borrowRateHE9": "103999"
+  },
+  {
+   "notional": "71515210144",
+   "depth": "25671182006142",
+   "impactRateE9": "278582",
+   "locked": "488259106076",
+   "pool": "1208857409754",
+   "utilizationE9": "403901322",
+   "borrowRateHE9": "100780"
+  },
+  {
+   "notional": "88738133760",
+   "depth": "17701658947333",
+   "impactRateE9": "501299",
+   "locked": "313343983570",
+   "pool": "1787937392723",
+   "utilizationE9": "175254449",
+   "borrowRateHE9": "55050"
+  },
+  {
+   "notional": "32504434718",
+   "depth": "5157844047549",
+   "impactRateE9": "630195",
+   "locked": "574399463402",
+   "pool": "923516969854",
+   "utilizationE9": "621969581",
+   "borrowRateHE9": "144393"
+  },
+  {
+   "notional": "97651003076",
+   "depth": "8601827481861",
+   "impactRateE9": "1135236",
+   "locked": "317620983511",
+   "pool": "605775091776",
+   "utilizationE9": "524321629",
+   "borrowRateHE9": "124864"
+  },
+  {
+   "notional": "2479387640",
+   "depth": "6779095760943",
+   "impactRateE9": "36575",
+   "locked": "610507364063",
+   "pool": "174241949971",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "74499597400",
+   "depth": "44093606648937",
+   "impactRateE9": "168958",
+   "locked": "407297117337",
+   "pool": "1208482192473",
+   "utilizationE9": "337031956",
+   "borrowRateHE9": "87406"
+  },
+  {
+   "notional": "51200128761",
+   "depth": "40073296799179",
+   "impactRateE9": "127767",
+   "locked": "364620107037",
+   "pool": "518601149392",
+   "utilizationE9": "703083877",
+   "borrowRateHE9": "160616"
+  },
+  {
+   "notional": "62355177075",
+   "depth": "29976517204394",
+   "impactRateE9": "208014",
+   "locked": "380121412570",
+   "pool": "1895099414894",
+   "utilizationE9": "200581251",
+   "borrowRateHE9": "60116"
+  },
+  {
+   "notional": "42160830315",
+   "depth": "27987652501668",
+   "impactRateE9": "150641",
+   "locked": "824538456084",
+   "pool": "141208740152",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "32128442705",
+   "depth": "45749349324422",
+   "impactRateE9": "70228",
+   "locked": "74045585461",
+   "pool": "1058757909257",
+   "utilizationE9": "69936276",
+   "borrowRateHE9": "33987"
+  },
+  {
+   "notional": "61099281723",
+   "depth": "24475395419942",
+   "impactRateE9": "249636",
+   "locked": "362504726820",
+   "pool": "1386016709816",
+   "utilizationE9": "261544268",
+   "borrowRateHE9": "72308"
+  },
+  {
+   "notional": "28070050065",
+   "depth": "11179465829003",
+   "impactRateE9": "251086",
+   "locked": "778683279473",
+   "pool": "1226881720280",
+   "utilizationE9": "634684881",
+   "borrowRateHE9": "146936"
+  },
+  {
+   "notional": "46134083922",
+   "depth": "11660559024227",
+   "impactRateE9": "395643",
+   "locked": "650587781327",
+   "pool": "853625926279",
+   "utilizationE9": "762146229",
+   "borrowRateHE9": "172429"
+  },
+  {
+   "notional": "5065120705",
+   "depth": "3676142779400",
+   "impactRateE9": "137784",
+   "locked": "753776027281",
+   "pool": "406038183845",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "49408331876",
+   "depth": "2021496661842",
+   "impactRateE9": "2444147",
+   "locked": "740843563133",
+   "pool": "83823654662",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "46889231901",
+   "depth": "314229981302",
+   "impactRateE9": "3000000",
+   "locked": "673177513400",
+   "pool": "1994102835223",
+   "utilizationE9": "337584151",
+   "borrowRateHE9": "87516"
+  },
+  {
+   "notional": "67912118319",
+   "depth": "47256953281628",
+   "impactRateE9": "143709",
+   "locked": "492769880595",
+   "pool": "1233972558475",
+   "utilizationE9": "399336174",
+   "borrowRateHE9": "99867"
+  },
+  {
+   "notional": "78994349778",
+   "depth": "12226008221827",
+   "impactRateE9": "646118",
+   "locked": "538255149728",
+   "pool": "624955143116",
+   "utilizationE9": "861270053",
+   "borrowRateHE9": "192254"
+  },
+  {
+   "notional": "30152585299",
+   "depth": "43968376167743",
+   "impactRateE9": "68578",
+   "locked": "299754241210",
+   "pool": "1970689153777",
+   "utilizationE9": "152106302",
+   "borrowRateHE9": "50421"
+  },
+  {
+   "notional": "839126674",
+   "depth": "25319454761064",
+   "impactRateE9": "3315",
+   "locked": "881719200057",
+   "pool": "1773397290252",
+   "utilizationE9": "497192143",
+   "borrowRateHE9": "119438"
+  },
+  {
+   "notional": "32123915693",
+   "depth": "19490493473750",
+   "impactRateE9": "164819",
+   "locked": "153856253331",
+   "pool": "1633830122133",
+   "utilizationE9": "94169063",
+   "borrowRateHE9": "38833"
+  },
+  {
+   "notional": "25159209549",
+   "depth": "11738053318885",
+   "impactRateE9": "214339",
+   "locked": "384594529611",
+   "pool": "1084920209080",
+   "utilizationE9": "354491073",
+   "borrowRateHE9": "90898"
+  },
+  {
+   "notional": "21069343576",
+   "depth": "5313253349443",
+   "impactRateE9": "396544",
+   "locked": "262236432419",
+   "pool": "168374845526",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "87602012599",
+   "depth": "44191201494324",
+   "impactRateE9": "198235",
+   "locked": "785753081642",
+   "pool": "1223391417940",
+   "utilizationE9": "642274475",
+   "borrowRateHE9": "148454"
+  },
+  {
+   "notional": "47624368097",
+   "depth": "21103078176353",
+   "impactRateE9": "225675",
+   "locked": "790217745929",
+   "pool": "1589932131574",
+   "utilizationE9": "497013507",
+   "borrowRateHE9": "119402"
+  },
+  {
+   "notional": "51975977494",
+   "depth": "18968155240736",
+   "impactRateE9": "274018",
+   "locked": "424165473022",
+   "pool": "1427832014701",
+   "utilizationE9": "297069591",
+   "borrowRateHE9": "79413"
+  },
+  {
+   "notional": "38748969394",
+   "depth": "46259758724387",
+   "impactRateE9": "83764",
+   "locked": "961594514967",
+   "pool": "784051931453",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "78405924485",
+   "depth": "11739943307920",
+   "impactRateE9": "667857",
+   "locked": "407507725411",
+   "pool": "228814628669",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "4132496082",
+   "depth": "36707492665503",
+   "impactRateE9": "11258",
+   "locked": "242070996201",
+   "pool": "1994624667306",
+   "utilizationE9": "121361677",
+   "borrowRateHE9": "44272"
+  },
+  {
+   "notional": "81815464962",
+   "depth": "11323033719114",
+   "impactRateE9": "722558",
+   "locked": "103153533083",
+   "pool": "1880095418206",
+   "utilizationE9": "54866115",
+   "borrowRateHE9": "30973"
+  },
+  {
+   "notional": "79480879138",
+   "depth": "40218782904255",
+   "impactRateE9": "197622",
+   "locked": "367281510019",
+   "pool": "594411899113",
+   "utilizationE9": "617890574",
+   "borrowRateHE9": "143578"
+  },
+  {
+   "notional": "25857481257",
+   "depth": "25776709387065",
+   "impactRateE9": "100314",
+   "locked": "848835776367",
+   "pool": "1168136139205",
+   "utilizationE9": "726658261",
+   "borrowRateHE9": "165331"
+  },
+  {
+   "notional": "99052635809",
+   "depth": "3737102696180",
+   "impactRateE9": "2650520",
+   "locked": "156390148324",
+   "pool": "6830336636",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "17534674674",
+   "depth": "40524373118882",
+   "impactRateE9": "43270",
+   "locked": "23255408918",
+   "pool": "1961539327362",
+   "utilizationE9": "11855693",
+   "borrowRateHE9": "22371"
+  },
+  {
+   "notional": "10928891234",
+   "depth": "7221071689412",
+   "impactRateE9": "151348",
+   "locked": "903272590882",
+   "pool": "1880288175990",
+   "utilizationE9": "480390507",
+   "borrowRateHE9": "116078"
+  },
+  {
+   "notional": "64214527318",
+   "depth": "43812617303331",
+   "impactRateE9": "146567",
+   "locked": "875213977468",
+   "pool": "1938638666178",
+   "utilizationE9": "451458021",
+   "borrowRateHE9": "110291"
+  },
+  {
+   "notional": "92137130555",
+   "depth": "4974917765704",
+   "impactRateE9": "1852034",
+   "locked": "56988050474",
+   "pool": "354289563987",
+   "utilizationE9": "160851620",
+   "borrowRateHE9": "52170"
+  },
+  {
+   "notional": "7341743516",
+   "depth": "37724389414284",
+   "impactRateE9": "19462",
+   "locked": "512063727191",
+   "pool": "602387149849",
+   "utilizationE9": "850057520",
+   "borrowRateHE9": "190011"
+  },
+  {
+   "notional": "78744591639",
+   "depth": "40125451915700",
+   "impactRateE9": "196246",
+   "locked": "906028765422",
+   "pool": "1335177906758",
+   "utilizationE9": "678582802",
+   "borrowRateHE9": "155716"
+  },
+  {
+   "notional": "83910504417",
+   "depth": "3503422294989",
+   "impactRateE9": "2395102",
+   "locked": "30704581411",
+   "pool": "1716600067127",
+   "utilizationE9": "17886857",
+   "borrowRateHE9": "23577"
+  },
+  {
+   "notional": "96135871582",
+   "depth": "3036778726535",
+   "impactRateE9": "3000000",
+   "locked": "492545445453",
+   "pool": "296041624939",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "47998491489",
+   "depth": "33198863705213",
+   "impactRateE9": "144579",
+   "locked": "98807776686",
+   "pool": "1170294154198",
+   "utilizationE9": "84429864",
+   "borrowRateHE9": "36885"
+  },
+  {
+   "notional": "83456829137",
+   "depth": "34346259394866",
+   "impactRateE9": "242987",
+   "locked": "252377223316",
+   "pool": "529089090615",
+   "utilizationE9": "477003264",
+   "borrowRateHE9": "115400"
+  },
+  {
+   "notional": "1323598794",
+   "depth": "7636771622770",
+   "impactRateE9": "17332",
+   "locked": "428205782563",
+   "pool": "571817588907",
+   "utilizationE9": "748850316",
+   "borrowRateHE9": "169770"
+  },
+  {
+   "notional": "96903962612",
+   "depth": "27148001383249",
+   "impactRateE9": "356947",
+   "locked": "590653931257",
+   "pool": "1898473803930",
+   "utilizationE9": "311120401",
+   "borrowRateHE9": "82224"
+  },
+  {
+   "notional": "59194102003",
+   "depth": "46332685340407",
+   "impactRateE9": "127759",
+   "locked": "740552714980",
+   "pool": "1692175089298",
+   "utilizationE9": "437633622",
+   "borrowRateHE9": "107526"
+  },
+  {
+   "notional": "73638176305",
+   "depth": "40512761387707",
+   "impactRateE9": "181766",
+   "locked": "624767881542",
+   "pool": "845918924717",
+   "utilizationE9": "738567093",
+   "borrowRateHE9": "167713"
+  },
+  {
+   "notional": "45796500430",
+   "depth": "35938245741940",
+   "impactRateE9": "127432",
+   "locked": "711173626825",
+   "pool": "278710270518",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "8106648980",
+   "depth": "16710002334252",
+   "impactRateE9": "48514",
+   "locked": "138409927811",
+   "pool": "61324092644",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "73920939915",
+   "depth": "36523958352727",
+   "impactRateE9": "202391",
+   "locked": "711567796217",
+   "pool": "727559561061",
+   "utilizationE9": "978019992",
+   "borrowRateHE9": "215603"
+  },
+  {
+   "notional": "88500104503",
+   "depth": "35322629147750",
+   "impactRateE9": "250548",
+   "locked": "631382421044",
+   "pool": "185559729959",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "13856304092",
+   "depth": "42608774836518",
+   "impactRateE9": "32520",
+   "locked": "952781773533",
+   "pool": "8189606807",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "84195282631",
+   "depth": "9223594417969",
+   "impactRateE9": "912826",
+   "locked": "916994457807",
+   "pool": "454520255151",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "98828641019",
+   "depth": "21528319556238",
+   "impactRateE9": "459064",
+   "locked": "281568387890",
+   "pool": "1966792431055",
+   "utilizationE9": "143161211",
+   "borrowRateHE9": "48632"
+  },
+  {
+   "notional": "76888447161",
+   "depth": "3821780771828",
+   "impactRateE9": "2011849",
+   "locked": "383685803986",
+   "pool": "1071620284075",
+   "utilizationE9": "358042685",
+   "borrowRateHE9": "91608"
+  },
+  {
+   "notional": "45473972058",
+   "depth": "29074399418760",
+   "impactRateE9": "156406",
+   "locked": "793723256620",
+   "pool": "1205385629154",
+   "utilizationE9": "658480769",
+   "borrowRateHE9": "151696"
+  },
+  {
+   "notional": "74682376198",
+   "depth": "40157083669329",
+   "impactRateE9": "185976",
+   "locked": "198008805465",
+   "pool": "1958256822439",
+   "utilizationE9": "101114829",
+   "borrowRateHE9": "40222"
+  },
+  {
+   "notional": "24212236182",
+   "depth": "33354057468864",
+   "impactRateE9": "72592",
+   "locked": "405370084024",
+   "pool": "1442228376815",
+   "utilizationE9": "281072048",
+   "borrowRateHE9": "76214"
+  },
+  {
+   "notional": "84711177930",
+   "depth": "4173403420629",
+   "impactRateE9": "2029787",
+   "locked": "346734466590",
+   "pool": "1258049017798",
+   "utilizationE9": "275612843",
+   "borrowRateHE9": "75122"
+  },
+  {
+   "notional": "63078490721",
+   "depth": "13234868896041",
+   "impactRateE9": "476609",
+   "locked": "872321807606",
+   "pool": "16220865687",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "46855819577",
+   "depth": "46951898718095",
+   "impactRateE9": "99796",
+   "locked": "378450560768",
+   "pool": "225607270445",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "36923883533",
+   "depth": "47169030116332",
+   "impactRateE9": "78280",
+   "locked": "268227032540",
+   "pool": "353309672710",
+   "utilizationE9": "759183948",
+   "borrowRateHE9": "171836"
+  },
+  {
+   "notional": "46591315973",
+   "depth": "3090298403337",
+   "impactRateE9": "1507664",
+   "locked": "622717001391",
+   "pool": "839554267036",
+   "utilizationE9": "741723347",
+   "borrowRateHE9": "168344"
+  },
+  {
+   "notional": "53107339014",
+   "depth": "36371037918582",
+   "impactRateE9": "146016",
+   "locked": "535773487896",
+   "pool": "377000969297",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "1930160343",
+   "depth": "36816059614072",
+   "impactRateE9": "5243",
+   "locked": "702676689214",
+   "pool": "428261958684",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "55052364160",
+   "depth": "38128419463760",
+   "impactRateE9": "144387",
+   "locked": "728248432907",
+   "pool": "1303758569265",
+   "utilizationE9": "558576142",
+   "borrowRateHE9": "131715"
+  },
+  {
+   "notional": "93188339819",
+   "depth": "18698835933237",
+   "impactRateE9": "498365",
+   "locked": "459502884614",
+   "pool": "1455589035971",
+   "utilizationE9": "315681743",
+   "borrowRateHE9": "83136"
+  },
+  {
+   "notional": "74442416390",
+   "depth": "6764020411784",
+   "impactRateE9": "1100565",
+   "locked": "89359527199",
+   "pool": "279360176866",
+   "utilizationE9": "319872102",
+   "borrowRateHE9": "83974"
+  },
+  {
+   "notional": "18117616270",
+   "depth": "39049061711423",
+   "impactRateE9": "46398",
+   "locked": "746852268231",
+   "pool": "467531405571",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "94911779196",
+   "depth": "40775474666514",
+   "impactRateE9": "232767",
+   "locked": "680547263487",
+   "pool": "630513187472",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "90150142166",
+   "depth": "3645583472629",
+   "impactRateE9": "2472860",
+   "locked": "645924406541",
+   "pool": "1982011937609",
+   "utilizationE9": "325893297",
+   "borrowRateHE9": "85178"
+  },
+  {
+   "notional": "68542686700",
+   "depth": "22004827990888",
+   "impactRateE9": "311490",
+   "locked": "585135817762",
+   "pool": "1806040274313",
+   "utilizationE9": "323988244",
+   "borrowRateHE9": "84797"
+  },
+  {
+   "notional": "95989772658",
+   "depth": "41286259914988",
+   "impactRateE9": "232499",
+   "locked": "884544952369",
+   "pool": "873221936445",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "15924419907",
+   "depth": "7366605379865",
+   "impactRateE9": "216171",
+   "locked": "806617841811",
+   "pool": "1097885017027",
+   "utilizationE9": "734701566",
+   "borrowRateHE9": "166940"
+  },
+  {
+   "notional": "9864081361",
+   "depth": "18644567348358",
+   "impactRateE9": "52906",
+   "locked": "119082646861",
+   "pool": "52374263556",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "83874461914",
+   "depth": "2299470498190",
+   "impactRateE9": "3000000",
+   "locked": "718827395298",
+   "pool": "1607195202175",
+   "utilizationE9": "447255812",
+   "borrowRateHE9": "109451"
+  },
+  {
+   "notional": "44233782053",
+   "depth": "15643149210600",
+   "impactRateE9": "282768",
+   "locked": "475471091513",
+   "pool": "1238008263616",
+   "utilizationE9": "384061322",
+   "borrowRateHE9": "96812"
+  },
+  {
+   "notional": "88347254590",
+   "depth": "49309706465108",
+   "impactRateE9": "179169",
+   "locked": "733104508842",
+   "pool": "1301620309831",
+   "utilizationE9": "563224546",
+   "borrowRateHE9": "132644"
+  },
+  {
+   "notional": "18586147111",
+   "depth": "42020274949277",
+   "impactRateE9": "44232",
+   "locked": "638227087805",
+   "pool": "1752701566111",
+   "utilizationE9": "364139052",
+   "borrowRateHE9": "92827"
+  },
+  {
+   "notional": "80649468799",
+   "depth": "44446231252707",
+   "impactRateE9": "181455",
+   "locked": "409767594046",
+   "pool": "1842973467374",
+   "utilizationE9": "222340473",
+   "borrowRateHE9": "64468"
+  },
+  {
+   "notional": "91513174317",
+   "depth": "12511961603793",
+   "impactRateE9": "731406",
+   "locked": "760112061283",
+   "pool": "1878715355791",
+   "utilizationE9": "404591392",
+   "borrowRateHE9": "100918"
+  },
+  {
+   "notional": "50562146695",
+   "depth": "31333211547776",
+   "impactRateE9": "161370",
+   "locked": "179555702430",
+   "pool": "409879632514",
+   "utilizationE9": "438069345",
+   "borrowRateHE9": "107613"
+  },
+  {
+   "notional": "86521237344",
+   "depth": "23673861885645",
+   "impactRateE9": "365472",
+   "locked": "619392867910",
+   "pool": "1145865328610",
+   "utilizationE9": "540545954",
+   "borrowRateHE9": "128109"
+  },
+  {
+   "notional": "24996749199",
+   "depth": "32247179768880",
+   "impactRateE9": "77517",
+   "locked": "767844813092",
+   "pool": "1100665184231",
+   "utilizationE9": "697618880",
+   "borrowRateHE9": "159523"
+  },
+  {
+   "notional": "60059275864",
+   "depth": "7519892817702",
+   "impactRateE9": "798672",
+   "locked": "73380409328",
+   "pool": "1115505726808",
+   "utilizationE9": "65782189",
+   "borrowRateHE9": "33156"
+  },
+  {
+   "notional": "69070324825",
+   "depth": "23279375531831",
+   "impactRateE9": "296702",
+   "locked": "853346882607",
+   "pool": "1492026079760",
+   "utilizationE9": "571938315",
+   "borrowRateHE9": "134387"
+  },
+  {
+   "notional": "8767314231",
+   "depth": "13928509990125",
+   "impactRateE9": "62946",
+   "locked": "387741448553",
+   "pool": "1709753317326",
+   "utilizationE9": "226782100",
+   "borrowRateHE9": "65356"
+  },
+  {
+   "notional": "58421936253",
+   "depth": "11457889957039",
+   "impactRateE9": "509884",
+   "locked": "710411091315",
+   "pool": "1321237859544",
+   "utilizationE9": "537685993",
+   "borrowRateHE9": "127537"
+  },
+  {
+   "notional": "770402966",
+   "depth": "24541910029755",
+   "impactRateE9": "3140",
+   "locked": "811592894283",
+   "pool": "1490854175081",
+   "utilizationE9": "544381139",
+   "borrowRateHE9": "128876"
+  },
+  {
+   "notional": "95463982369",
+   "depth": "40240871738289",
+   "impactRateE9": "237232",
+   "locked": "988687171134",
+   "pool": "907605742856",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "76231014911",
+   "depth": "9556983284023",
+   "impactRateE9": "797648",
+   "locked": "848692388964",
+   "pool": "1580926531857",
+   "utilizationE9": "536832276",
+   "borrowRateHE9": "127366"
+  },
+  {
+   "notional": "4306404480",
+   "depth": "14991906878357",
+   "impactRateE9": "28725",
+   "locked": "398217933762",
+   "pool": "728451080176",
+   "utilizationE9": "546663934",
+   "borrowRateHE9": "129332"
+  },
+  {
+   "notional": "62922152487",
+   "depth": "17730085406787",
+   "impactRateE9": "354890",
+   "locked": "75662003706",
+   "pool": "463382838589",
+   "utilizationE9": "163281842",
+   "borrowRateHE9": "52656"
+  },
+  {
+   "notional": "11047203081",
+   "depth": "38457540355606",
+   "impactRateE9": "28726",
+   "locked": "243936396466",
+   "pool": "1073733653044",
+   "utilizationE9": "227185201",
+   "borrowRateHE9": "65437"
+  },
+  {
+   "notional": "54166111138",
+   "depth": "25499775392904",
+   "impactRateE9": "212418",
+   "locked": "967686273794",
+   "pool": "222061084539",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "79483210470",
+   "depth": "40097463615764",
+   "impactRateE9": "198226",
+   "locked": "127494718474",
+   "pool": "220137052626",
+   "utilizationE9": "579160649",
+   "borrowRateHE9": "135832"
+  },
+  {
+   "notional": "38821056305",
+   "depth": "8184828169303",
+   "impactRateE9": "474306",
+   "locked": "900510124779",
+   "pool": "399247077036",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "36812184140",
+   "depth": "31731937028459",
+   "impactRateE9": "116010",
+   "locked": "775893561028",
+   "pool": "1080687419227",
+   "utilizationE9": "717962980",
+   "borrowRateHE9": "163592"
+  },
+  {
+   "notional": "66516856858",
+   "depth": "27613113397648",
+   "impactRateE9": "240889",
+   "locked": "465897044954",
+   "pool": "532410800929",
+   "utilizationE9": "875070611",
+   "borrowRateHE9": "195014"
+  },
+  {
+   "notional": "67035392107",
+   "depth": "32642155916007",
+   "impactRateE9": "205365",
+   "locked": "509960111189",
+   "pool": "682729733628",
+   "utilizationE9": "746942876",
+   "borrowRateHE9": "169388"
+  },
+  {
+   "notional": "8475451569",
+   "depth": "36959409092730",
+   "impactRateE9": "22932",
+   "locked": "702448294048",
+   "pool": "328266603333",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "59586428954",
+   "depth": "43928863429049",
+   "impactRateE9": "135644",
+   "locked": "134011977835",
+   "pool": "1333461380770",
+   "utilizationE9": "100499331",
+   "borrowRateHE9": "40099"
+  },
+  {
+   "notional": "88792896762",
+   "depth": "20879084800072",
+   "impactRateE9": "425272",
+   "locked": "151419326295",
+   "pool": "1790858264361",
+   "utilizationE9": "84551261",
+   "borrowRateHE9": "36910"
+  },
+  {
+   "notional": "45385276846",
+   "depth": "11467136567307",
+   "impactRateE9": "395786",
+   "locked": "61509561668",
+   "pool": "599218688290",
+   "utilizationE9": "102649605",
+   "borrowRateHE9": "40529"
+  },
+  {
+   "notional": "3055721496",
+   "depth": "2052003329223",
+   "impactRateE9": "148915",
+   "locked": "376022404595",
+   "pool": "1815490638104",
+   "utilizationE9": "207118889",
+   "borrowRateHE9": "61423"
+  },
+  {
+   "notional": "76386204049",
+   "depth": "15937143299505",
+   "impactRateE9": "479297",
+   "locked": "361829965903",
+   "pool": "195500874662",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "63618480700",
+   "depth": "9013151379828",
+   "impactRateE9": "705841",
+   "locked": "152786045812",
+   "pool": "585867376185",
+   "utilizationE9": "260786061",
+   "borrowRateHE9": "72157"
+  },
+  {
+   "notional": "96616693270",
+   "depth": "10647593952625",
+   "impactRateE9": "907404",
+   "locked": "646107046676",
+   "pool": "910098552489",
+   "utilizationE9": "709930858",
+   "borrowRateHE9": "161986"
+  },
+  {
+   "notional": "38896835342",
+   "depth": "8093640173401",
+   "impactRateE9": "480586",
+   "locked": "544960507436",
+   "pool": "1302756174563",
+   "utilizationE9": "418313509",
+   "borrowRateHE9": "103662"
+  },
+  {
+   "notional": "61730664088",
+   "depth": "13665624964616",
+   "impactRateE9": "451723",
+   "locked": "678358045741",
+   "pool": "120971646323",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "27274079412",
+   "depth": "22706932473401",
+   "impactRateE9": "120114",
+   "locked": "603271984228",
+   "pool": "1803584789448",
+   "utilizationE9": "334484958",
+   "borrowRateHE9": "86896"
+  },
+  {
+   "notional": "84452183731",
+   "depth": "37764053265215",
+   "impactRateE9": "223632",
+   "locked": "869472171853",
+   "pool": "901958339748",
+   "utilizationE9": "963982629",
+   "borrowRateHE9": "212796"
+  },
+  {
+   "notional": "91755750847",
+   "depth": "26579842839221",
+   "impactRateE9": "345209",
+   "locked": "454638391284",
+   "pool": "225180703987",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "74289556540",
+   "depth": "29878074426802",
+   "impactRateE9": "248643",
+   "locked": "993552721914",
+   "pool": "741612802116",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "47726432289",
+   "depth": "1030234108250",
+   "impactRateE9": "3000000",
+   "locked": "568202252430",
+   "pool": "1437779669612",
+   "utilizationE9": "395194245",
+   "borrowRateHE9": "99038"
+  },
+  {
+   "notional": "17144530720",
+   "depth": "22948795165555",
+   "impactRateE9": "74708",
+   "locked": "809691783970",
+   "pool": "29512922027",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "77910452113",
+   "depth": "31457595689695",
+   "impactRateE9": "247669",
+   "locked": "796990859730",
+   "pool": "1619995012804",
+   "utilizationE9": "491971181",
+   "borrowRateHE9": "118394"
+  },
+  {
+   "notional": "98096248461",
+   "depth": "21508765172198",
+   "impactRateE9": "456076",
+   "locked": "510689584925",
+   "pool": "296220879510",
+   "utilizationE9": "1000000000",
+   "borrowRateHE9": "220000"
+  },
+  {
+   "notional": "90979564639",
+   "depth": "30413786878097",
+   "impactRateE9": "299140",
+   "locked": "523929427438",
+   "pool": "760423893032",
+   "utilizationE9": "688996535",
+   "borrowRateHE9": "157799"
+  },
+  {
+   "notional": "46488400130",
+   "depth": "22961387136845",
+   "impactRateE9": "202464",
+   "locked": "314553793487",
+   "pool": "1884242480406",
+   "utilizationE9": "166939126",
+   "borrowRateHE9": "53387"
+  },
+  {
+   "notional": "95382637321",
+   "depth": "7265878331565",
+   "impactRateE9": "1312748",
+   "locked": "135972287328",
+   "pool": "971981252536",
+   "utilizationE9": "139891882",
+   "borrowRateHE9": "47978"
+  },
+  {
+   "notional": "66275069318",
+   "depth": "9776061510144",
+   "impactRateE9": "677933",
+   "locked": "249312360554",
+   "pool": "399451907022",
+   "utilizationE9": "624136112",
+   "borrowRateHE9": "144827"
+  },
+  {
+   "notional": "35107094245",
+   "depth": "15317224408597",
+   "impactRateE9": "229201",
+   "locked": "244976436404",
+   "pool": "519292841027",
+   "utilizationE9": "471750074",
+   "borrowRateHE9": "114350"
+  },
+  {
+   "notional": "52641795572",
+   "depth": "37359440142308",
+   "impactRateE9": "140907",
+   "locked": "459607473814",
+   "pool": "834129211358",
+   "utilizationE9": "551002731",
+   "borrowRateHE9": "130200"
+  },
+  {
+   "notional": "80883393162",
+   "depth": "3464283699578",
+   "impactRateE9": "2334780",
+   "locked": "51456460848",
+   "pool": "1797790878276",
+   "utilizationE9": "28622050",
+   "borrowRateHE9": "25724"
+  },
+  {
+   "notional": "68974678586",
+   "depth": "5646081727144",
+   "impactRateE9": "1221638",
+   "locked": "621281239523",
+   "pool": "1092493610381",
+   "utilizationE9": "568681806",
+   "borrowRateHE9": "133736"
+  }
+ ]
+}

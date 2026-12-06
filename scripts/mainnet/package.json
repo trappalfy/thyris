@@ -1,0 +1,23 @@
+{
+  "name": "@thyris/ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Launch and admin commands for thyris-perps / thyris-vault. Every command builds and simulates by default and sends nothing; only the owner adds --send, with their own key, and confirms by typing.",
+  "scripts": {
+    "ops": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/kit": "^8.6.0",
+    "@thyris/core": "workspace:*",
+    "@thyris/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "thyris",
+  "private": true,
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "vectors": "pnpm --filter @thyris/core vectors",
+    "test:rust": "cargo test --workspace",
+    "localnet:up": "pnpm --filter @thyris/localnet run build && pnpm --filter @thyris/localnet run up && pnpm --filter @thyris/localnet run setup",
+    "localnet:e2e": "pnpm --filter @thyris/localnet run e2e",
+    "localnet:down": "pnpm --filter @thyris/localnet run down"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3",
+    "prettier": "^3.10.2"
+  }
+}

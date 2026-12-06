@@ -1,0 +1,45 @@
+export const metadata = { title: "Markets and listing" };
+
+# Markets and listing
+
+A market exists for a token when its PumpSwap pool quotes it against SOL and holds enough liquidity. Tokens still on the pump.fun bonding curve are not listed.
+
+## Listing conditions
+
+A market can be listed by anyone, through a permissionless instruction, once all of these hold:
+
+| Condition | Default |
+|---|---|
+| Pool quote token | Wrapped SOL |
+| Real SOL reserves of the pool (depth) | at least 120 SOL |
+| Time since the token moved to PumpSwap | at least 30 minutes |
+| Trading in the last hour | some volume |
+
+The keeper lists trending tokens that pass these checks. Names, symbols and images come from the token's on-chain metadata. Images are proxied and re-encoded by Thyris; an image or name that looks offensive is hidden and initials are shown instead.
+
+## Leverage tiers
+
+Maximum leverage follows the depth of the pool: its real SOL reserves, without virtual reserves or fees waiting in the vault. See [Pricing](/docs/pricing#depth).
+
+| Pool depth | Max leverage | Maintenance margin |
+|---|---|---|
+| 120 SOL or more | 3x | 16.67% |
+| 400 SOL or more | 5x | 10% |
+| 1,500 SOL or more | 10x | 5% |
+
+The badge next to a market shows its current maximum. A tier can change as the pool grows or shrinks. Open positions keep their leverage; new ones follow the current tier.
+
+## Market status
+
+| Status | When | What you can do |
+|---|---|---|
+| Active | liquidity at or above the listing bar | open, add, reduce, close |
+| Reduce only | pool below 60 SOL, price older than 5 minutes, or paused by the admin | reduce and close |
+| Settling | price fell 70% or more, or depth fell 60% or more within 5 minutes, or the pool was closed or changed | keepers close every position at the pool's average price, profit cap applies |
+| Delisted | after settlement | read history |
+
+Status changes are permissionless: any keeper can call the update, and the program checks the conditions against its own price history. A market returns from Reduce only to Active only when the pool is back at the listing bar.
+
+## Limits per market
+
+Open interest on each side is capped by the smaller of 3% of the pool's depth and 5% of the Thyris pool's equity. See [The pool](/docs/pool) for the pool-wide limits.

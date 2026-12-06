@@ -1,0 +1,60 @@
+export const metadata = { title: "The vault" };
+
+# The vault
+
+Your margin lives in a vault: a program account on Solana that belongs to your wallet. You trade from it with your usual wallet. Money can leave it in only three ways: into your own positions, out with a Winternitz signature, or back to your wallet through a recovery that takes 14 days.
+
+## What is protected, and what is not
+
+**Protected:** the way out. A withdrawal to any address needs a one-time Winternitz signature from your vault key. Winternitz signatures are built from hash functions only, and quantum computers are not known to break them.
+
+**Not protected by post-quantum cryptography:** everything else. Solana itself, your wallet, the tokens you trade and the trading instructions all use today's elliptic-curve signatures.
+
+If someone ever breaks your wallet key, they could open and close positions in your name, and they could start a recovery that pays out to that wallet after 14 days. They could not send your money anywhere directly: that needs the vault key. If your wallet is ever compromised, cancel any recovery and withdraw everything with your vault key to a new wallet. Bad trades placed in your name would still cost you.
+
+**The program itself:** the vault program can be upgraded by a multisig held by the team. The protection is only as strong as that multisig.
+
+> Thyris has had no external audit. The Winternitz code follows the fixed version of a public library with checksums and has its own test vectors, but no outside firm has reviewed it.
+
+## The vault key
+
+When you create a vault, your browser generates 32 random bytes. You see them once as 24 words. They never leave your browser and are never derived from your wallet: a wallet signature is deterministic, so anyone who broke the wallet key could reproduce it.
+
+Each withdrawal uses a fresh key derived from the secret and a counter called the epoch:
+
+```
+key(epoch) = HKDF-SHA256(secret, "thyris/wots" || vault || epoch)
+```
+
+On this device the secret is stored encrypted with a password you choose. On a new device you import the 24 words. Before your first deposit, the app asks you to type three of the words back.
+
+## Withdrawing
+
+1. Enter an amount and an address. Your own wallet is the default.
+2. Enter your password. Your browser signs the withdrawal with the key for the current epoch.
+3. The signature covers the vault, the epoch, the amount, the destination, the next key and an expiry slot.
+4. The program checks the signature, sends the SOL, and moves the vault to the next key.
+
+A Winternitz key must sign only once. The program enforces this: once a valid signature for an epoch appears on chain, the vault moves to the next key even if the withdrawal itself cannot go through, for example because it expired. No key is ever asked to sign twice.
+
+If a signed withdrawal never reaches the network, for example because you closed the wallet window, your browser keeps it and the vault screen offers to send it again. It is the only request that key can send. Once it has expired, sending it moves the vault to a fresh key and no SOL moves. Then you can make a new withdrawal.
+
+## Lost your 24 words
+
+You can recover with your wallet alone, after a delay:
+
+1. Start recovery with your wallet. New positions are blocked; open ones can still be closed.
+2. After 14 days, finish recovery. The vault balance goes to your wallet.
+3. Until then, anyone holding the vault key can cancel the recovery with a Winternitz signature.
+
+This path relies on your ordinary wallet signature. The delay gives the real owner of the vault key two weeks to notice and cancel.
+
+## Numbers
+
+| | |
+|---|---|
+| Signature size | 849 bytes |
+| Public key size | 41 bytes |
+| Hash function | Keccak-256 |
+| Signatures per key | one |
+| Recovery delay | 14 days |

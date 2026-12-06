@@ -1,0 +1,76 @@
+export const metadata = { title: "Margin and liquidation" };
+
+# Margin and liquidation
+
+## Opening a position
+
+You choose margin `c0` in SOL and leverage `L` up to the market's maximum.
+
+```
+N = c0 * L                      notional, SOL
+q = N / p_entry                 size, tokens
+c = c0 - open fee - impact fee  margin left in the position
+```
+
+Margin per position is between 0.05 SOL and the current maximum shown in the app.
+
+## Profit and loss
+
+```
+long:  PnL = q * (p - p_entry)
+short: PnL = q * (p_entry - p)
+```
+
+Profit is capped at nine times the margin you put in: `PnL <= 9 * c0`. A position that reaches the cap is closed by a keeper.
+
+## Equity and liquidation
+
+```
+E = c + PnL - borrow - close fee estimate
+close fee estimate = 0.045% * q * p
+```
+
+A position is liquidated when its equity falls below the maintenance margin:
+
+```
+E < mmr * q * p_twap,   mmr = 0.5 / L_max
+```
+
+Maintenance is 16.67% of notional on 3x markets, 10% on 5x markets and 5% on 10x markets.
+
+## Estimated liquidation price
+
+The app shows an estimate that ignores borrow fees:
+
+```
+long:  p_liq = (p_entry - c / q) / (1 - mmr - f)
+short: p_liq = (p_entry + c / q) / (1 + mmr + f)
+```
+
+`f` is the 0.045% close fee. Borrow fees accrue every hour, so the real liquidation price moves slowly toward your entry over time.
+
+## Worked example
+
+A market whose pool is 500 SOL deep allows 5x; maintenance is 10%. Entry price 0.000050 SOL. Long, 1 SOL margin, 5x:
+
+| | |
+|---|---|
+| Notional | 5 SOL |
+| Size | 100,000 tokens |
+| Open fee | 0.00225 SOL |
+| Impact fee | 0.005 SOL |
+| Margin in the position | 0.99275 SOL |
+| Estimated liquidation price, long | 0.0000445473 SOL (-10.91%) |
+| Same position as a short | 0.0000544573 SOL (+8.91%) |
+
+Close after 3 hours at 0.000060 SOL (+20%) with the pool 40% utilized: PnL 1.0 SOL, close fee 0.0027 SOL, impact 0.0072 SOL, borrow 0.0015 SOL. **1.98135 SOL** returns to the vault.
+
+## When a liquidation happens
+
+Liquidation is permissionless. The caller receives 0.5% of the position's notional from the position's margin. Whatever margin is left goes to the pool. If a position is worth less than the reward, the pool pays the difference and records it as bad debt.
+
+In a very fast collapse the average price can move past your liquidation price before a keeper acts. The position then closes at a worse price than shown, and your loss is still limited to the margin in that position.
+
+## Rounding
+
+All amounts are integers on chain. Fees round up, profit and size round down. The difference is always a fraction of a lamport per operation and always in the pool's favour.

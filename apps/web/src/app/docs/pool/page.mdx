@@ -1,0 +1,34 @@
+export const metadata = { title: "The pool" };
+
+# The pool
+
+Every Thyris market trades against one SOL pool. The pool takes the other side of each trade: it pays traders who win and keeps the margin of traders who lose. Liquidity providers own the pool through `tLP` shares and earn 70% of all fees.
+
+## Risk for liquidity providers
+
+Liquidity providers carry the opposite side of every open position. When traders are net profitable, the pool loses. The limits below exist to keep any single market, side or token from draining it.
+
+## Limits
+
+| Limit | Default |
+|---|---|
+| Open interest per market side | the smaller of 3% of the token pool's effective SOL reserves and 5% of pool equity |
+| Total net exposure | sum over markets of the gap between longs and shorts, at most 30% of pool equity |
+| Profit per position | at most 9 times the margin put in |
+| Margin per position | from 0.05 SOL up to the current maximum |
+| LP withdrawals | only from the part of the pool not locked by open positions |
+
+An order that would cross a limit is refused before it is sent, with the largest size that would pass.
+
+## Deposits and withdrawals
+
+At launch the pool is seeded by the Thyris team. Deposits from other liquidity providers open later; the app shows the deposit form only once they do. Shares are priced from pool equity: SOL held, minus what open positions are owed at the current average prices.
+
+## Numbers on the Pool page
+
+| | |
+|---|---|
+| Pool size | SOL held by the pool |
+| Utilization | locked notional divided by pool size |
+| 7d return | change in share price over seven days |
+| Open interest | longs and shorts per market, with each cap |

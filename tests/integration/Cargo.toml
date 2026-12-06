@@ -1,0 +1,27 @@
+[package]
+name = "thyris-integration"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "LiteSVM integration tests for thyris-vault + thyris-perps (needs `anchor build` first)."
+
+[dependencies]
+anchor-lang = "=1.2.2"
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["token", "mint", "solana-v3"] }
+thyris-perps = { path = "../../programs/thyris-perps", features = ["no-entrypoint"] }
+thyris-vault = { path = "../../programs/thyris-vault", features = ["no-entrypoint"] }
+thyris-math = { path = "../../crates/thyris-math" }
+litesvm = "0.18"
+solana-keypair = "3.1"
+solana-signer = "3.0"
+solana-transaction = "4.1"
+solana-message = "4.2"
+solana-instruction = "3.5"
+solana-account = "4.3"
+solana-clock = "3.2"
+solana-winternitz = { version = "=0.3.0", features = ["sign"] }
+serde_json = "1"
+base64 = "0.22"
+hkdf = "0.12"
+sha2 = "0.10"

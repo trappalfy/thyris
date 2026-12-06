@@ -1,0 +1,27 @@
+{
+  "name": "@thyris/localnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Localnet harness: both programs on solana-test-validator (127.0.0.1) with real PumpSwap pools cloned read-only from mainnet, setup, and an end-to-end run with the real keeper.",
+  "scripts": {
+    "build": "bash build.sh",
+    "up": "tsx src/up.ts",
+    "setup": "tsx src/setup.ts",
+    "e2e": "bash run-e2e.sh",
+    "e2e:only": "tsx src/e2e.ts",
+    "down": "tsx src/down.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/kit": "^8.6.0",
+    "@thyris/core": "workspace:*",
+    "@thyris/pq": "workspace:*",
+    "@thyris/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}

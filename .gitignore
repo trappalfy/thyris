@@ -1,0 +1,33 @@
+# deps / build
+node_modules/
+.pnpm-store/
+dist/
+.next/
+out/
+.turbo/
+target/
+test-ledger/
+*.tsbuildinfo
+coverage/
+
+# secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+*.keypair.json
+**/keys/
+id.json
+programs/**/deploy-keys/
+
+# misc
+.DS_Store
+*.log
+.vercel
+
+# localnet harness: ledger, throwaway keys, localnet program builds (scripts/localnet)
+.localnet/
+
+# owner briefs and design packages (third-party reference screenshots): kept locally, not in git
+/THYRIS-*.md
+/thyris-brief/
+/thyris-redo/

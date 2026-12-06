@@ -1,0 +1,42 @@
+export const metadata = { title: "Fees and borrow" };
+
+# Fees and borrow
+
+All fees are charged in SOL and are shown in the ticket before you sign.
+
+| Fee | When | Amount |
+|---|---|---|
+| Trading fee | open and close | 0.045% of notional |
+| Price impact | open and close | `min(0.3%, 0.1 * N / Q_eff)` of notional |
+| Borrow | every hour a position is open | `r_h` of entry notional |
+| Solana network fee | every transaction | set by the network |
+
+There is no funding rate. Thyris charges a borrow fee instead, like other pool-based perpetual exchanges.
+
+## Borrow rate
+
+The hourly rate depends on how much of the pool is in use:
+
+```
+U   = locked / pool size
+r_h = 0.002% + 0.02% * U        per hour
+```
+
+`locked` is the sum of the entry notionals of all open positions. At 40% utilization the rate is 0.01% per hour, so a 5 SOL position pays 0.0005 SOL per hour.
+
+Borrow accrues through a cumulative index on the pool. Each position stores the index at entry and pays the difference when it closes, adds size or is liquidated. The ticket shows the current rate as `Borrow {r}/h`.
+
+## Where fees go
+
+| Share | Recipient |
+|---|---|
+| 70% | the pool, which means liquidity providers |
+| 30% | the Thyris treasury, a multisig |
+
+## Keeper rewards
+
+Filling requests and cranking prices is paid only by Solana network fees. A liquidation pays its caller 0.5% of the position's notional out of the position's margin.
+
+## A failed order costs nothing
+
+If the price moves past your slippage, or a request expires before a keeper fills it, the margin returns to your vault in full. Only the network fees for your own transactions are spent.

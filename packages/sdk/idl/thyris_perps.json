@@ -1,0 +1,3663 @@
+{
+  "address": "4XCP9brv5fcVPAZsnng6JrbhUCYVnMFDHuTSh7LyTgkF",
+  "metadata": {
+    "name": "thyris_perps",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "accept_admin",
+      "discriminator": [
+        112,
+        42,
+        45,
+        90,
+        116,
+        181,
+        13,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "pending_admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "auto_close",
+      "docs": [
+        "TP / SL / profit cap / Settling close."
+      ],
+      "discriminator": [
+        62,
+        222,
+        80,
+        238,
+        198,
+        142,
+        139,
+        165
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "price_buffer",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "pump_pool",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "base_vault",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "quote_vault",
+          "relations": [
+            "market"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_expired",
+      "discriminator": [
+        248,
+        138,
+        112,
+        93,
+        177,
+        89,
+        249,
+        246
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "request",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_trigger",
+      "discriminator": [
+        208,
+        139,
+        249,
+        52,
+        247,
+        33,
+        57,
+        223
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "signer": true,
+          "relations": [
+            "request"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "request",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collect_fees",
+      "discriminator": [
+        164,
+        152,
+        207,
+        99,
+        30,
+        186,
+        19,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "relations": [
+            "config"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "crank_price",
+      "discriminator": [
+        8,
+        89,
+        67,
+        221,
+        50,
+        129,
+        35,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "price_buffer",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "pump_pool",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "base_vault",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "quote_vault",
+          "relations": [
+            "market"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fulfill",
+      "discriminator": [
+        143,
+        2,
+        52,
+        206,
+        174,
+        164,
+        247,
+        72
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "docs": [
+            "Anyone (keeper). Pays only the transaction fee."
+          ],
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "price_buffer",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "request",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "pump_pool",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "base_vault",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "quote_vault",
+          "relations": [
+            "market"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_config",
+      "docs": [
+        "One time. Signer must be the program's upgrade authority."
+      ],
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Must be this program's upgrade authority (stops a front-run of the one-time init)."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "treasury",
+          "type": "pubkey"
+        },
+        {
+          "name": "lister",
+          "type": "pubkey"
+        },
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ParamsData"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "liquidate",
+      "discriminator": [
+        223,
+        179,
+        226,
+        125,
+        48,
+        46,
+        39,
+        74
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "docs": [
+            "Liquidator / keeper. Receives the liquidation reward."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "price_buffer",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "list_market",
+      "docs": [
+        "config.lister or config.admin only."
+      ],
+      "discriminator": [
+        161,
+        93,
+        3,
+        53,
+        190,
+        113,
+        67,
+        32
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "config.lister (the keeper) or config.admin: the warm-up and volume rules are checked off chain (D9)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_buffer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  105,
+                  99,
+                  101,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pump_pool"
+        },
+        {
+          "name": "base_vault"
+        },
+        {
+          "name": "quote_vault"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "lp_deposit",
+      "discriminator": [
+        27,
+        77,
+        210,
+        69,
+        12,
+        43,
+        148,
+        16
+      ],
+      "accounts": [
+        {
+          "name": "lp",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "lp_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "lp_withdraw",
+      "discriminator": [
+        205,
+        206,
+        130,
+        170,
+        173,
+        51,
+        11,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "lp",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "lp_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "place_trigger",
+      "docs": [
+        "Limit open (trigger). CPI from thyris-vault `transfer_to_perps` only (vault PDA signer)."
+      ],
+      "discriminator": [
+        219,
+        75,
+        198,
+        172,
+        87,
+        232,
+        205,
+        21
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "signer": true
+        },
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "arg",
+                "path": "params.request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "OpenParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_close",
+      "discriminator": [
+        82,
+        168,
+        167,
+        86,
+        14,
+        15,
+        199,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "market",
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "arg",
+                "path": "request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "request_id",
+          "type": "u64"
+        },
+        {
+          "name": "acceptable_price_x18",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "request_decrease",
+      "discriminator": [
+        186,
+        176,
+        34,
+        175,
+        197,
+        176,
+        199,
+        138
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "market",
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "arg",
+                "path": "request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "request_id",
+          "type": "u64"
+        },
+        {
+          "name": "fraction_e9",
+          "type": "u64"
+        },
+        {
+          "name": "acceptable_price_x18",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "request_increase",
+      "docs": [
+        "CPI from thyris-vault `transfer_to_perps` only (vault PDA signer)."
+      ],
+      "discriminator": [
+        14,
+        168,
+        9,
+        37,
+        148,
+        240,
+        12,
+        165
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "signer": true
+        },
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "arg",
+                "path": "params.request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "OpenParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_open",
+      "docs": [
+        "CPI from thyris-vault `transfer_to_perps` only (vault PDA signer)."
+      ],
+      "discriminator": [
+        10,
+        8,
+        231,
+        216,
+        47,
+        200,
+        86,
+        213
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "signer": true
+        },
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "arg",
+                "path": "params.request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "OpenParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_lister",
+      "discriminator": [
+        170,
+        25,
+        175,
+        165,
+        190,
+        207,
+        218,
+        115
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "lister",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "set_market_flags",
+      "discriminator": [
+        73,
+        138,
+        236,
+        76,
+        82,
+        179,
+        94,
+        155
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "admin_reduce_only",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_pause",
+      "discriminator": [
+        63,
+        32,
+        154,
+        2,
+        56,
+        103,
+        79,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "pause_opens",
+          "type": "bool"
+        },
+        {
+          "name": "pause_all",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_roles",
+      "docs": [
+        "Sets the treasury and proposes `admin` (two-step: the proposed key calls accept_admin)."
+      ],
+      "discriminator": [
+        119,
+        86,
+        129,
+        161,
+        55,
+        23,
+        250,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "treasury",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "set_tp_sl",
+      "discriminator": [
+        243,
+        36,
+        162,
+        182,
+        44,
+        224,
+        216,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "tp_x18",
+          "type": "u128"
+        },
+        {
+          "name": "sl_x18",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "update_market_status",
+      "discriminator": [
+        137,
+        100,
+        251,
+        184,
+        172,
+        17,
+        173,
+        36
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "price_buffer",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "pump_pool",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "base_vault",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "quote_vault",
+          "relations": [
+            "market"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_params",
+      "discriminator": [
+        108,
+        178,
+        190,
+        95,
+        94,
+        203,
+        116,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ParamsData"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    },
+    {
+      "name": "PriceBuffer",
+      "discriminator": [
+        174,
+        162,
+        181,
+        123,
+        142,
+        1,
+        42,
+        83
+      ]
+    },
+    {
+      "name": "Request",
+      "discriminator": [
+        125,
+        172,
+        150,
+        161,
+        162,
+        115,
+        39,
+        71
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "ConfigInitialized",
+      "discriminator": [
+        181,
+        49,
+        200,
+        156,
+        19,
+        167,
+        178,
+        91
+      ]
+    },
+    {
+      "name": "FeesCollected",
+      "discriminator": [
+        233,
+        23,
+        117,
+        225,
+        107,
+        178,
+        254,
+        8
+      ]
+    },
+    {
+      "name": "ListerSet",
+      "discriminator": [
+        31,
+        244,
+        66,
+        164,
+        67,
+        234,
+        185,
+        202
+      ]
+    },
+    {
+      "name": "LpDeposited",
+      "discriminator": [
+        85,
+        211,
+        184,
+        159,
+        176,
+        224,
+        28,
+        72
+      ]
+    },
+    {
+      "name": "LpWithdrawn",
+      "discriminator": [
+        188,
+        10,
+        43,
+        60,
+        223,
+        238,
+        51,
+        153
+      ]
+    },
+    {
+      "name": "MarketFlagsSet",
+      "discriminator": [
+        28,
+        91,
+        163,
+        225,
+        26,
+        252,
+        93,
+        51
+      ]
+    },
+    {
+      "name": "MarketListed",
+      "discriminator": [
+        29,
+        11,
+        143,
+        239,
+        139,
+        12,
+        79,
+        19
+      ]
+    },
+    {
+      "name": "MarketStatusChanged",
+      "discriminator": [
+        53,
+        72,
+        160,
+        209,
+        15,
+        222,
+        46,
+        157
+      ]
+    },
+    {
+      "name": "ParamsUpdated",
+      "discriminator": [
+        2,
+        163,
+        138,
+        99,
+        135,
+        11,
+        136,
+        169
+      ]
+    },
+    {
+      "name": "PauseSet",
+      "discriminator": [
+        175,
+        57,
+        198,
+        136,
+        192,
+        66,
+        204,
+        73
+      ]
+    },
+    {
+      "name": "PositionClosed",
+      "discriminator": [
+        157,
+        163,
+        227,
+        228,
+        13,
+        97,
+        138,
+        121
+      ]
+    },
+    {
+      "name": "PositionLiquidated",
+      "discriminator": [
+        40,
+        107,
+        90,
+        214,
+        96,
+        30,
+        61,
+        128
+      ]
+    },
+    {
+      "name": "PositionOpened",
+      "discriminator": [
+        237,
+        175,
+        243,
+        230,
+        147,
+        117,
+        101,
+        121
+      ]
+    },
+    {
+      "name": "RequestCreated",
+      "discriminator": [
+        102,
+        44,
+        0,
+        225,
+        163,
+        110,
+        167,
+        187
+      ]
+    },
+    {
+      "name": "RequestRefunded",
+      "discriminator": [
+        126,
+        255,
+        48,
+        225,
+        122,
+        117,
+        26,
+        159
+      ]
+    },
+    {
+      "name": "RolesUpdated",
+      "discriminator": [
+        81,
+        37,
+        176,
+        32,
+        30,
+        204,
+        251,
+        246
+      ]
+    },
+    {
+      "name": "TpSlSet",
+      "discriminator": [
+        169,
+        26,
+        241,
+        175,
+        252,
+        149,
+        173,
+        9
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Math",
+      "msg": "Math overflow or invalid math input"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidParams",
+      "msg": "Protocol parameters failed validation"
+    },
+    {
+      "code": 6002,
+      "name": "NotUpgradeAuthority",
+      "msg": "Signer is not the program upgrade authority"
+    },
+    {
+      "code": 6003,
+      "name": "NotAdmin",
+      "msg": "Signer is not the config admin"
+    },
+    {
+      "code": 6004,
+      "name": "OpensPaused",
+      "msg": "New positions are paused"
+    },
+    {
+      "code": 6005,
+      "name": "AllPaused",
+      "msg": "Protocol is paused: only closes work"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidPool",
+      "msg": "PumpSwap pool account is invalid"
+    },
+    {
+      "code": 6007,
+      "name": "NotCanonicalPool",
+      "msg": "PumpSwap pool is not the canonical pool for this mint"
+    },
+    {
+      "code": 6008,
+      "name": "QuoteNotWsol",
+      "msg": "PumpSwap pool quote mint is not WSOL"
+    },
+    {
+      "code": 6009,
+      "name": "MayhemPool",
+      "msg": "PumpSwap pool is a mayhem-mode pool"
+    },
+    {
+      "code": 6010,
+      "name": "PoolLayoutUnclear",
+      "msg": "PumpSwap pool layout is not understood (unknown size or non-zero tail)"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidPoolVault",
+      "msg": "Pool token account is invalid"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidMint",
+      "msg": "Base mint is invalid or has a forbidden Token-2022 extension or authority"
+    },
+    {
+      "code": 6013,
+      "name": "ListingLiquidityTooLow",
+      "msg": "Pool liquidity is below the listing threshold"
+    },
+    {
+      "code": 6014,
+      "name": "MarketMismatch",
+      "msg": "Account does not match the market"
+    },
+    {
+      "code": 6015,
+      "name": "MarketStatus",
+      "msg": "Market does not allow this action in its current status"
+    },
+    {
+      "code": 6016,
+      "name": "SampleExists",
+      "msg": "Price sample for this slot already exists"
+    },
+    {
+      "code": 6017,
+      "name": "NoOracle",
+      "msg": "Not enough price history for a TWAP"
+    },
+    {
+      "code": 6018,
+      "name": "OracleNotReady",
+      "msg": "Oracle is stale or spot deviates from TWAP: opens wait"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidVault",
+      "msg": "Vault account is invalid"
+    },
+    {
+      "code": 6020,
+      "name": "VaultInRecovery",
+      "msg": "Vault is in recovery: no new positions"
+    },
+    {
+      "code": 6021,
+      "name": "NotOwner",
+      "msg": "Signer is not the vault owner wallet"
+    },
+    {
+      "code": 6022,
+      "name": "CollateralOutOfBounds",
+      "msg": "Collateral is out of bounds"
+    },
+    {
+      "code": 6023,
+      "name": "LeverageTooHigh",
+      "msg": "Leverage is not allowed for this market"
+    },
+    {
+      "code": 6024,
+      "name": "LimitExceeded",
+      "msg": "Open would exceed a pool limit (OI, side, or net exposure)"
+    },
+    {
+      "code": 6025,
+      "name": "PositionMismatch",
+      "msg": "Position does not exist or does not match"
+    },
+    {
+      "code": 6026,
+      "name": "WrongRequestKind",
+      "msg": "Request kind does not allow this action"
+    },
+    {
+      "code": 6027,
+      "name": "TooEarly",
+      "msg": "Request cannot be fulfilled before MIN_DELAY_SLOTS"
+    },
+    {
+      "code": 6028,
+      "name": "RequestExpired",
+      "msg": "Request expired; use cancel_expired"
+    },
+    {
+      "code": 6029,
+      "name": "NotExpired",
+      "msg": "Request has not expired yet"
+    },
+    {
+      "code": 6030,
+      "name": "EscrowUnderfunded",
+      "msg": "Escrow does not hold the recorded collateral"
+    },
+    {
+      "code": 6031,
+      "name": "NotTriggered",
+      "msg": "Trigger level not reached"
+    },
+    {
+      "code": 6032,
+      "name": "NotLiquidatable",
+      "msg": "Position is not liquidatable"
+    },
+    {
+      "code": 6033,
+      "name": "UseLiquidate",
+      "msg": "Position is liquidatable: use liquidate"
+    },
+    {
+      "code": 6034,
+      "name": "NothingToClose",
+      "msg": "No auto-close condition holds"
+    },
+    {
+      "code": 6035,
+      "name": "InvalidFraction",
+      "msg": "Invalid fraction"
+    },
+    {
+      "code": 6036,
+      "name": "InvalidPrice",
+      "msg": "Invalid price"
+    },
+    {
+      "code": 6037,
+      "name": "SizeTooSmall",
+      "msg": "Size is too small to open"
+    },
+    {
+      "code": 6038,
+      "name": "PoolInsolvent",
+      "msg": "Pool cannot cover this payout"
+    },
+    {
+      "code": 6039,
+      "name": "BadMarketList",
+      "msg": "Remaining accounts must list every market with open interest, sorted by key"
+    },
+    {
+      "code": 6040,
+      "name": "LpAmount",
+      "msg": "LP amount is zero or too small"
+    },
+    {
+      "code": 6041,
+      "name": "LpWithdrawLocked",
+      "msg": "LP withdrawal exceeds the unlocked part of the pool"
+    },
+    {
+      "code": 6042,
+      "name": "NothingToCollect",
+      "msg": "Nothing to collect"
+    },
+    {
+      "code": 6043,
+      "name": "WrongDestination",
+      "msg": "Destination does not match the stored address"
+    },
+    {
+      "code": 6044,
+      "name": "NotLister",
+      "msg": "Signer is neither the lister nor the admin"
+    },
+    {
+      "code": 6045,
+      "name": "NotPendingAdmin",
+      "msg": "Signer is not the pending admin"
+    },
+    {
+      "code": 6046,
+      "name": "VaultClosed",
+      "msg": "Vault is closed"
+    },
+    {
+      "code": 6047,
+      "name": "TriggerJustSet",
+      "msg": "TP/SL were set in this slot: auto_close waits for the next slot"
+    }
+  ],
+  "types": [
+    {
+      "name": "Config",
+      "docs": [
+        "PDA [\"config\"]."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Squads multisig in production [OWNER]."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Receives the treasury share of fees (collect_fees) [OWNER]."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lister",
+            "docs": [
+              "May list markets besides the admin (the keeper key): listing rules are checked off chain."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Proposed by set_roles, becomes admin when it signs accept_admin. Default = none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "params",
+            "type": {
+              "defined": {
+                "name": "ParamsData"
+              }
+            }
+          },
+          {
+            "name": "pause_opens",
+            "docs": [
+              "No new positions; everything else works."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "pause_all",
+            "docs": [
+              "Only closes (user closes, TP/SL, liquidations, settling, refunds) work."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "lister",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeesCollected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListerSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lister",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "equity",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "equity",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "docs": [
+        "PDA [\"market\", token_mint]. PumpSwap addresses are copied here at listing and never taken from args."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "docs": [
+              "SPL Token or Token-2022 (owner of the mint and the base vault)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pump_pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "price_buffer",
+            "type": "pubkey"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "l_max",
+            "docs": [
+              "Last computed max leverage (display / request pre-check); fills recompute it."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "MarketStatus"
+              }
+            }
+          },
+          {
+            "name": "admin_reduce_only",
+            "type": "bool"
+          },
+          {
+            "name": "oi_long",
+            "docs": [
+              "Sum of entry notionals, lamports"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "oi_short",
+            "type": "u128"
+          },
+          {
+            "name": "size_long",
+            "docs": [
+              "Sum of sizes (raw token units), for unrealized PnL at a price"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "size_short",
+            "type": "u128"
+          },
+          {
+            "name": "open_positions",
+            "type": "u32"
+          },
+          {
+            "name": "listed_slot",
+            "type": "u64"
+          },
+          {
+            "name": "status_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketFlagsSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin_reduce_only",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketListed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "pump_pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "depth",
+            "type": "u64"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "l_max",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "ReduceOnly"
+          },
+          {
+            "name": "Settling"
+          },
+          {
+            "name": "Delisted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketStatusChanged",
+      "docs": [
+        "status reason codes: 0 unchanged, 1 pool invalid, 2 price collapse, 3 liquidity collapse,",
+        "4 low liquidity, 5 stale price, 6 admin / unclear pool layout, 7 recovered, 8 settled"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "from",
+            "type": {
+              "defined": {
+                "name": "MarketStatus"
+              }
+            }
+          },
+          {
+            "name": "to",
+            "type": {
+              "defined": {
+                "name": "MarketStatus"
+              }
+            }
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OpenParams",
+      "docs": [
+        "Parameters of an escrowed request (open, increase, limit open). Sent by thyris-vault in its CPI."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "docs": [
+              "client-chosen, unique per vault while the request is alive"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "collateral",
+            "docs": [
+              "lamports the vault moves into the escrow right after this instruction"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "leverage",
+            "type": "u64"
+          },
+          {
+            "name": "price_x18",
+            "docs": [
+              "acceptable price (market) or trigger level (LimitOpen), X18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "tp_x18",
+            "docs": [
+              "0 = none"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "sl_x18",
+            "docs": [
+              "0 = none"
+            ],
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ParamsData",
+      "docs": [
+        "Protocol parameters as stored on chain. Same fields and units as `thyris_math::Params`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_bps_x10",
+            "type": "u64"
+          },
+          {
+            "name": "impact_k_e9",
+            "type": "u64"
+          },
+          {
+            "name": "impact_max_e9",
+            "type": "u64"
+          },
+          {
+            "name": "borrow_base_h_e9",
+            "type": "u64"
+          },
+          {
+            "name": "borrow_slope_h_e9",
+            "type": "u64"
+          },
+          {
+            "name": "fee_to_pool_e9",
+            "type": "u64"
+          },
+          {
+            "name": "twap_window_slots",
+            "type": "u64"
+          },
+          {
+            "name": "max_dev_e9",
+            "type": "u64"
+          },
+          {
+            "name": "stale_slots",
+            "type": "u64"
+          },
+          {
+            "name": "min_delay_slots",
+            "type": "u64"
+          },
+          {
+            "name": "request_ttl_slots",
+            "type": "u64"
+          },
+          {
+            "name": "list_min_quote_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "tier_5x_quote_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "tier_10x_quote_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "reduce_only_quote_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "settle_price_drop_e9",
+            "type": "u64"
+          },
+          {
+            "name": "settle_liq_drop_e9",
+            "type": "u64"
+          },
+          {
+            "name": "settle_window_slots",
+            "type": "u64"
+          },
+          {
+            "name": "reduce_only_stale_slots",
+            "type": "u64"
+          },
+          {
+            "name": "oi_depth_frac_e9",
+            "type": "u64"
+          },
+          {
+            "name": "oi_pool_frac_e9",
+            "type": "u64"
+          },
+          {
+            "name": "max_net_exposure_e9",
+            "type": "u64"
+          },
+          {
+            "name": "max_profit_mult",
+            "type": "u64"
+          },
+          {
+            "name": "liq_reward_e9",
+            "type": "u64"
+          },
+          {
+            "name": "min_collateral_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "max_collateral_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "max_active_oi_markets",
+            "docs": [
+              "most markets with open interest at once (bounds the LP transaction, see thyris_math)"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ParamsUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pause_opens",
+            "type": "bool"
+          },
+          {
+            "name": "pause_all",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "docs": [
+        "PDA [\"pool\"]. The pool account itself is the SOL custody:",
+        "lamports = rent + balance + treasury_accrued (+ unsolicited donations, never counted)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "balance",
+            "docs": [
+              "LP capital: deposits + realized trader losses + 70% of fees - trader profits - bad debt."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "treasury_accrued",
+            "docs": [
+              "30% of fees not yet sent to the treasury."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "locked_notional",
+            "docs": [
+              "Sum of entry notionals of open positions (utilization numerator)."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "abs_net_exposure",
+            "docs": [
+              "Sum over markets of |long - short| entry notional."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "active_oi_markets",
+            "docs": [
+              "Markets with any open interest (lp_deposit / lp_withdraw must list them all)."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "borrow_index_x18",
+            "type": "u128"
+          },
+          {
+            "name": "last_accrual_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bad_debt_total",
+            "type": "u64"
+          },
+          {
+            "name": "fees_pool_total",
+            "type": "u64"
+          },
+          {
+            "name": "fees_treasury_total",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "lp_mint_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "docs": [
+        "PDA [\"position\", vault, market, [side]]. Lamports = rent + collateral."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "size",
+            "docs": [
+              "q, raw token units"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "entry_price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "collateral",
+            "docs": [
+              "c, lamports held by this account on top of rent"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "initial_collateral",
+            "docs": [
+              "c0, for the profit cap"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "entry_notional",
+            "type": "u128"
+          },
+          {
+            "name": "borrow_index_x18",
+            "type": "u128"
+          },
+          {
+            "name": "l_max",
+            "docs": [
+              "market L_max when opened / last increased: maintenance margin = 0.5 / l_max"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "tp_x18",
+            "type": "u128"
+          },
+          {
+            "name": "sl_x18",
+            "type": "u128"
+          },
+          {
+            "name": "opened_slot",
+            "type": "u64"
+          },
+          {
+            "name": "updated_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "tp_sl_slot",
+            "docs": [
+              "Slot TP/SL were last set: auto_close acts on them only in a later slot."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionClosed",
+      "docs": [
+        "reason: 0 user close, 1 user decrease, 2 take profit, 3 stop loss, 4 profit cap, 5 settled"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "size_closed",
+            "type": "u128"
+          },
+          {
+            "name": "size_left",
+            "type": "u128"
+          },
+          {
+            "name": "pnl",
+            "type": "i64"
+          },
+          {
+            "name": "payout",
+            "type": "u64"
+          },
+          {
+            "name": "fees",
+            "type": "u64"
+          },
+          {
+            "name": "borrow",
+            "type": "u64"
+          },
+          {
+            "name": "bad_debt",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionLiquidated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "liquidator",
+            "type": "pubkey"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "size",
+            "type": "u128"
+          },
+          {
+            "name": "collateral",
+            "type": "u64"
+          },
+          {
+            "name": "reward",
+            "type": "u64"
+          },
+          {
+            "name": "fees",
+            "type": "u64"
+          },
+          {
+            "name": "bad_debt",
+            "type": "u64"
+          },
+          {
+            "name": "returned",
+            "docs": [
+              "lamports returned to the vault (account rent)"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "increased",
+            "type": "bool"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "size_added",
+            "type": "u128"
+          },
+          {
+            "name": "size",
+            "type": "u128"
+          },
+          {
+            "name": "collateral",
+            "type": "u64"
+          },
+          {
+            "name": "open_fee",
+            "type": "u64"
+          },
+          {
+            "name": "impact_fee",
+            "type": "u64"
+          },
+          {
+            "name": "borrow_settled",
+            "type": "u64"
+          },
+          {
+            "name": "l_max",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceBuffer",
+      "docs": [
+        "PDA [\"prices\", market]. Ring of spot samples (at most one per slot) and a coarse history of TWAP",
+        "points (one per HISTORY_SPACING_SLOTS) for the Settling checks."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "head",
+            "docs": [
+              "index the next sample is written to"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "count",
+            "type": "u32"
+          },
+          {
+            "name": "hist_head",
+            "type": "u32"
+          },
+          {
+            "name": "hist_count",
+            "type": "u32"
+          },
+          {
+            "name": "last_history_slot",
+            "type": "u64"
+          },
+          {
+            "name": "samples",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "PriceSample"
+                  }
+                },
+                256
+              ]
+            }
+          },
+          {
+            "name": "history",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "PriceSample"
+                  }
+                },
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceSample",
+      "docs": [
+        "One price sample. u128 price split in two u64 so the zero-copy layout is identical on host and SBF."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "depth",
+            "docs": [
+              "Q_real (lamports) at the sample"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "price_lo",
+            "type": "u64"
+          },
+          {
+            "name": "price_hi",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Request",
+      "docs": [
+        "PDA [\"request\", vault, u64le(request_id)]. Escrow for opens: lamports = rent + rent_reserve + collateral."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "RequestKind"
+              }
+            }
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "collateral",
+            "docs": [
+              "escrowed margin (lamports), funded by thyris-vault after the request is created"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "rent_reserve",
+            "docs": [
+              "prepaid rent for the Position account (opens only)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "leverage",
+            "type": "u64"
+          },
+          {
+            "name": "price_x18",
+            "docs": [
+              "acceptable price (market kinds) or trigger level (LimitOpen), X18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "tp_x18",
+            "type": "u128"
+          },
+          {
+            "name": "sl_x18",
+            "type": "u128"
+          },
+          {
+            "name": "fraction_e9",
+            "docs": [
+              "Decrease only"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "position_bump",
+            "type": "u8"
+          },
+          {
+            "name": "position_opened_slot",
+            "docs": [
+              "Close / Decrease: `opened_slot` of the position the request was made for (a later position on",
+              "the same PDA is a different position). 0 for opens."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "RequestKind"
+              }
+            }
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "collateral",
+            "type": "u64"
+          },
+          {
+            "name": "leverage",
+            "type": "u64"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "fraction_e9",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Increase"
+          },
+          {
+            "name": "Close"
+          },
+          {
+            "name": "Decrease"
+          },
+          {
+            "name": "LimitOpen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestRefunded",
+      "docs": [
+        "reason: 0 slippage, 1 expired, 2 market not open, 3 cancelled by owner, 4 vault in recovery, 5 position gone"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "RequestKind"
+              }
+            }
+          },
+          {
+            "name": "refunded",
+            "docs": [
+              "lamports returned to the vault (collateral + rents)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RolesUpdated",
+      "docs": [
+        "set_roles (treasury set, admin proposed) and accept_admin (admin handed over, pending cleared)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Long"
+          },
+          {
+            "name": "Short"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TpSlSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "tp_x18",
+            "type": "u128"
+          },
+          {
+            "name": "sl_x18",
+            "type": "u128"
+          }
+        ]
+      }
+    }
+  ]
+}

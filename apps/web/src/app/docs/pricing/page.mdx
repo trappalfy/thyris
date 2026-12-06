@@ -1,0 +1,64 @@
+export const metadata = { title: "Pricing" };
+
+# Pricing
+
+Every market is priced from its own PumpSwap pool, read directly on chain. There is no external price oracle. SOL/USD from Pyth is used only to show dollar figures in the interface.
+
+## Spot price
+
+The spot price is the ratio of the pool's effective SOL reserves to its token reserves, adjusted for decimals:
+
+```
+Q_eff  = SOL in the pool vault + virtual SOL reserves of the pool
+p_spot = Q_eff / B
+```
+
+`B` is the token reserve. This is the same effective reserve PumpSwap itself prices swaps on, read from the pool's accounts at the addresses recorded when the market was listed.
+
+## Depth
+
+Depth is measured on the pool's **real** SOL: the vault balance minus PumpSwap fees waiting in it. Most pools that migrated from the curve carry about 17.6 SOL of virtual reserves that price trades but cannot be withdrawn, so depth is the honest figure for limits. Leverage tiers, listing, open interest caps, the impact fee and market status all use depth.
+
+## Average price (TWAP)
+
+Anyone can call `crank_price` for a market. It reads the pool and stores one sample per slot in a ring buffer of 256 samples. A second call in the same slot is ignored. The market price is the time-weighted average over the last 140 slots, about 30 seconds at today's slot time of roughly 0.21 seconds. Slots without a sample carry the last known value.
+
+```
+p_twap = (1 / 140) * sum of p over the last 140 slots
+```
+
+Opens, closes, triggers and liquidations all execute at `p_twap`.
+
+## Fill delay
+
+You sign a request; a keeper fills it in a separate transaction. A request can be filled no earlier than 2 slots after it was sent and no later than 140 slots, about 30 seconds. If nobody fills it in time, anyone can cancel it and the margin returns to your vault.
+
+The delay means that a trade placed in the same slot as yours cannot set your price.
+
+## Safety checks on new positions
+
+| Check | Rule | Effect |
+|---|---|---|
+| Deviation | spot more than 3% away from the average | new positions wait until prices converge or the request expires |
+| Staleness | last sample older than 47 slots, about 10 seconds | new positions wait for a fresh sample |
+| History | less than 140 slots of samples | new positions wait |
+
+Closes and liquidations are not blocked by deviation or staleness; they use the last average price.
+
+## Slippage
+
+A market order carries an acceptable price: your reference price plus your slippage setting (0.5%, 1%, 2% or your own). If the average price at fill time is worse, the request is cancelled and the margin returns to your vault. Nothing is charged.
+
+## Limit orders, take profit, stop loss
+
+These are triggers. A trigger fires when the average price crosses its level, and fills at the average price but never better than the level for you. Take profit and stop loss always reduce a position; they never open or flip one.
+
+## Price impact fee
+
+Large orders on thin pools pay an impact fee on open and on close:
+
+```
+impact = min(0.3%, 0.1 * N / Q_eff)
+```
+
+`N` is the order's notional in SOL and `Q_eff` here is the pool's depth. A 5 SOL order on a pool 500 SOL deep pays 0.1%, which is 0.005 SOL.

@@ -1,0 +1,957 @@
+{
+  "address": "ABG2Hc9LBKNARVyaBNE9kUjoz1HSXnHfjJvouxxy1njq",
+  "metadata": {
+    "name": "thyris_vault",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "close_vault",
+      "docs": [
+        "Close the vault with a Winternitz signature: the free balance goes to `destination` and the",
+        "account stays as a closed tombstone holding its rent and the rotated key (M1). Later payouts",
+        "from thyris-perps still land here and leave with withdraw_pq (or close_vault again); no new",
+        "positions or deposits, and open_vault cannot re-create the PDA. Same \"valid signature always",
+        "rotates\" rule as withdraw_pq."
+      ],
+      "discriminator": [
+        141,
+        103,
+        17,
+        126,
+        72,
+        75,
+        29,
+        29
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "next_pk",
+          "type": {
+            "array": [
+              "u8",
+              41
+            ]
+          }
+        },
+        {
+          "name": "expiry_slot",
+          "type": "u64"
+        },
+        {
+          "name": "sig",
+          "type": {
+            "defined": {
+              "name": "WotsSignature"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Anyone can top up a vault (plain transfer; balance = lamports - rent)."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "from",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "open_vault",
+      "docs": [
+        "Create vault `index` for the signing wallet with the epoch-0 Winternitz key."
+      ],
+      "discriminator": [
+        181,
+        248,
+        228,
+        67,
+        6,
+        175,
+        37,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        },
+        {
+          "name": "pq_pubkey",
+          "type": {
+            "array": [
+              "u8",
+              41
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "recovery_cancel",
+      "docs": [
+        "The vault key cancels a recovery (stolen-wallet defence). Signs",
+        "keccak(TAG_RECOVERY_CANCEL ‖ program ‖ cluster ‖ vault ‖ epoch ‖ next_pk ‖ expiry_slot).",
+        "A valid signature always rotates; it cancels only if not expired and a recovery is running."
+      ],
+      "discriminator": [
+        119,
+        155,
+        149,
+        101,
+        223,
+        29,
+        145,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "next_pk",
+          "type": {
+            "array": [
+              "u8",
+              41
+            ]
+          }
+        },
+        {
+          "name": "expiry_slot",
+          "type": "u64"
+        },
+        {
+          "name": "sig",
+          "type": {
+            "defined": {
+              "name": "WotsSignature"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "recovery_finish",
+      "docs": [
+        "After RECOVERY_DELAY the owner wallet takes the free balance. The vault stays open",
+        "(with the old key) and recovery resets."
+      ],
+      "discriminator": [
+        187,
+        240,
+        250,
+        111,
+        19,
+        120,
+        123,
+        5
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "recovery_start",
+      "docs": [
+        "Owner wallet starts the 14-day recovery (lost vault key)."
+      ],
+      "discriminator": [
+        234,
+        106,
+        18,
+        235,
+        128,
+        78,
+        103,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "transfer_to_perps",
+      "docs": [
+        "Owner wallet moves `args.collateral` into a new thyris-perps escrow. Refused during recovery."
+      ],
+      "discriminator": [
+        187,
+        41,
+        137,
+        39,
+        205,
+        108,
+        201,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "owner_wallet",
+          "docs": [
+            "Pays the request rent and the prepaid position rent; signs."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "perps_config"
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "request",
+          "writable": true
+        },
+        {
+          "name": "perps_program",
+          "address": "4XCP9brv5fcVPAZsnng6JrbhUCYVnMFDHuTSh7LyTgkF"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "action",
+          "type": {
+            "defined": {
+              "name": "PerpsAction"
+            }
+          }
+        },
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "PerpsRequestArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_pq",
+      "docs": [
+        "Withdraw with the current epoch's Winternitz signature over",
+        "keccak(TAG_WITHDRAW ‖ program ‖ cluster ‖ vault ‖ epoch ‖ amount ‖ destination ‖ next_pk ‖ expiry_slot).",
+        "A valid signature always rotates the key (pq_pubkey := next_pk, epoch += 1). If the transfer",
+        "cannot run (expired, bad destination, balance, rent), the rotation is kept, an event is emitted",
+        "and the instruction succeeds without moving funds. amount == 0 is a pure key rotation.",
+        "1-byte discriminator [1]; `sig` is the last argument and must end the instruction data."
+      ],
+      "discriminator": [
+        1
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "next_pk",
+          "type": {
+            "array": [
+              "u8",
+              41
+            ]
+          }
+        },
+        {
+          "name": "expiry_slot",
+          "type": "u64"
+        },
+        {
+          "name": "sig",
+          "type": {
+            "defined": {
+              "name": "WotsSignature"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "PqWithdrawal",
+      "discriminator": [
+        224,
+        28,
+        19,
+        158,
+        157,
+        132,
+        16,
+        158
+      ]
+    },
+    {
+      "name": "RecoveryCancelled",
+      "discriminator": [
+        191,
+        25,
+        236,
+        86,
+        25,
+        77,
+        117,
+        96
+      ]
+    },
+    {
+      "name": "RecoveryFinished",
+      "discriminator": [
+        70,
+        122,
+        15,
+        220,
+        36,
+        5,
+        171,
+        252
+      ]
+    },
+    {
+      "name": "RecoveryStarted",
+      "discriminator": [
+        170,
+        195,
+        145,
+        167,
+        147,
+        234,
+        156,
+        155
+      ]
+    },
+    {
+      "name": "TransferredToPerps",
+      "discriminator": [
+        192,
+        187,
+        117,
+        27,
+        234,
+        15,
+        96,
+        170
+      ]
+    },
+    {
+      "name": "VaultClosed",
+      "discriminator": [
+        238,
+        129,
+        38,
+        228,
+        227,
+        118,
+        249,
+        215
+      ]
+    },
+    {
+      "name": "VaultOpened",
+      "discriminator": [
+        198,
+        250,
+        195,
+        25,
+        26,
+        107,
+        197,
+        16
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidSignature",
+      "msg": "Winternitz signature does not verify against the vault key and this message"
+    },
+    {
+      "code": 6001,
+      "name": "SameKey",
+      "msg": "next_pq_pubkey must differ from the current key"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidPqKey",
+      "msg": "Public key is empty"
+    },
+    {
+      "code": 6003,
+      "name": "RecoveryActive",
+      "msg": "Recovery is active: no new positions"
+    },
+    {
+      "code": 6004,
+      "name": "RecoveryNotActive",
+      "msg": "Recovery is not active"
+    },
+    {
+      "code": 6005,
+      "name": "RecoveryLocked",
+      "msg": "Recovery delay has not passed"
+    },
+    {
+      "code": 6006,
+      "name": "InsufficientBalance",
+      "msg": "Amount exceeds the vault's free balance"
+    },
+    {
+      "code": 6007,
+      "name": "ZeroAmount",
+      "msg": "Amount must be positive"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidEscrow",
+      "msg": "The perps escrow does not match this transfer"
+    },
+    {
+      "code": 6009,
+      "name": "VaultClosed",
+      "msg": "Vault is closed"
+    }
+  ],
+  "types": [
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "balance",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpsAction",
+      "docs": [
+        "Which escrowed perps request `transfer_to_perps` creates."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Increase"
+          },
+          {
+            "name": "LimitOpen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpsRequestArgs",
+      "docs": [
+        "Arguments forwarded to thyris-perps. `collateral` is the amount that leaves the vault."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "PerpsSide"
+              }
+            }
+          },
+          {
+            "name": "collateral",
+            "type": "u64"
+          },
+          {
+            "name": "leverage",
+            "type": "u64"
+          },
+          {
+            "name": "price_x18",
+            "type": "u128"
+          },
+          {
+            "name": "tp_x18",
+            "type": "u128"
+          },
+          {
+            "name": "sl_x18",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpsSide",
+      "docs": [
+        "Side of the position, mirrors thyris_perps::Side (kept local so the vault IDL is self-contained)."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Long"
+          },
+          {
+            "name": "Short"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PqWithdrawal",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "epoch",
+            "docs": [
+              "epoch whose key signed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "new_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "balance",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recovery",
+      "docs": [
+        "Recovery without the vault key (§4.4): started by the owner wallet, cancellable with a",
+        "Winternitz signature until `unlock_at`, then the free balance can go to the owner wallet."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "unlock_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecoveryCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "new_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecoveryFinished",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecoveryStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "unlock_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TransferredToPerps",
+      "docs": [
+        "action: 0 open, 1 increase, 2 limit open"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "action",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "balance",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "docs": [
+        "PDA [\"vault\", owner_wallet, [index]]. Balance = lamports - rent-exempt minimum.",
+        "Field order is part of the interface: thyris-perps reads owner_wallet, index, bump,",
+        "recovery.active and closed at fixed offsets (8, 40, 41, 91, 108)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner_wallet",
+            "docs": [
+              "ed25519 wallet: trades, starts recovery, receives recovered funds"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "pq_pubkey",
+            "docs": [
+              "Winternitz public key of the current epoch, leaf(23) ‖ P(18).",
+              "Deviation from the brief's 32-B `pq_root`: see docs/phase0/winternitz.md §7.2 #3."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                41
+              ]
+            }
+          },
+          {
+            "name": "epoch",
+            "docs": [
+              "+1 on every accepted Winternitz signature"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "recovery",
+            "type": {
+              "defined": {
+                "name": "Recovery"
+              }
+            }
+          },
+          {
+            "name": "closed",
+            "docs": [
+              "Set by close_vault. The account stays as a tombstone with the current key, so payouts that",
+              "arrive later stay withdrawable with that key and open_vault cannot re-create it (M1)."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "lamports sent (0 unless outcome == EXECUTED)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u8"
+          },
+          {
+            "name": "pq_pubkey",
+            "type": {
+              "array": [
+                "u8",
+                41
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "WotsSignature",
+      "docs": [
+        "849-byte Winternitz signature: salt(21) ‖ 36 chain elements(23). Raw bytes, last argument."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "array": [
+              "u8",
+              849
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+export const metadata = { title: "Overview" };
+
+# Overview
+
+Thyris lists perpetual markets on Solana's most active tokens: tokens that moved from the pump.fun curve to a PumpSwap pool and hold enough liquidity. You go long or short with leverage. Every market is priced from the token's own pool, and every trade is settled in SOL.
+
+## How a trade works
+
+1. You connect a Solana wallet and open a vault. The vault holds your margin.
+2. You move SOL into the vault.
+3. You pick a market, a side, a leverage and a size, and sign a request with your wallet. The margin moves from your vault into the request.
+4. A keeper fills the request a couple of slots later at the pool's average price. Anyone can run a keeper.
+5. When you close, your margin and any profit return to the same vault.
+
+## Who is on the other side
+
+All markets trade against one SOL pool. When traders win, the pool pays. When traders lose, the pool keeps the margin. Liquidity providers earn most of the fees in return. See [The pool](/docs/pool).
+
+## What is post-quantum here
+
+Only the way out of your vault. Money can leave the vault only with a Winternitz signature, a hash-based signature that quantum computers are not known to break. Trading uses your ordinary wallet signature, and Solana and the tokens themselves use today's cryptography. See [The vault](/docs/vault).
+
+## Test funds
+
+The app has a Test funds mode: the same markets, live prices, the same math and the same fill delay, with a test balance instead of real SOL. No transactions are sent. The mode is marked everywhere in the interface.
+
+## What Thyris is not
+
+- Not an order book. Prices come from pools, and the pool is your counterparty.
+- Not reviewed by an outside firm. There has been no external audit so far.
+- Not without risk. You can lose the margin in a position. Read [Risks](/docs/risks).
+
+> USD values are estimates. Positions settle in SOL.

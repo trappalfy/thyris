@@ -1,0 +1,45 @@
+export const metadata = { title: "Risks" };
+
+# Risks
+
+Perpetuals carry risk, including the loss of your margin. Thyris lists young, volatile tokens with thin pools. Read this page before you trade with real SOL.
+
+## No external audit
+
+No outside firm has reviewed the Thyris programs or the vault cryptography. There has been no external audit so far. The code has internal tests and an internal security review. Start with sizes you are comfortable with.
+
+## Fast moves and rugs
+
+Tokens on PumpSwap can lose most of their value in seconds. Liquidation uses a 30-second average price, so in a collapse your position can close at a worse price than the estimate. A market whose price falls 70% or whose liquidity falls 60% within 5 minutes moves to Settling, and every position in it closes at the pool's average price.
+
+## Price manipulation
+
+A thin pool can be pushed by a large trade. Thyris uses a 30-second average, fills orders a few slots after they are sent, refuses new positions when spot and average differ by more than 3%, charges an impact fee on large orders and caps open interest by pool depth. These reduce the risk; they do not remove it.
+
+## Profit cap
+
+Profit on one position is capped at nine times its margin. A keeper closes a position that reaches the cap.
+
+## Keepers and the network
+
+Orders, triggers and liquidations need a keeper to send a transaction. Anyone can run one, and Thyris runs two. If no keeper acts, a request expires after about 30 seconds and the margin returns to your vault. When Solana is congested, fills and liquidations can be late.
+
+## PumpSwap changes
+
+Thyris reads PumpSwap accounts directly. If PumpSwap changes its programs or account layout, affected markets move to Reduce only until Thyris is updated.
+
+## Your vault key
+
+If you lose the 24 words and your wallet, the funds are gone. If you lose only the words, recovery through your wallet takes 14 days. Never type the 24 words into any site other than the Thyris app, and never share them.
+
+## The pool
+
+Liquidity providers can lose money when traders win. Withdrawals can wait while the pool is heavily used.
+
+## Test funds and real SOL
+
+The app has two modes. Test funds uses a test balance and sends no transactions. Real SOL moves real money. The current mode is shown in the header and above the ticket.
+
+## Dollar figures
+
+USD values are estimates based on the SOL/USD price. Positions settle in SOL.
