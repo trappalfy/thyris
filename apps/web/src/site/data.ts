@@ -26,6 +26,23 @@ export const SPARK_PATH = (mint: string) => `/candles/${encodeURIComponent(mint)
 const lastSparks = new Map<string, number[]>();
 const lastDetails = new Map<string, MarketDetail>();
 
+/** Six significant digits: more than any figure on the home shows, and far fewer bytes in the page. */
+const sig = (n: number) => (Number.isFinite(n) && n !== 0 ? Number(n.toPrecision(6)) : n);
+const slim = (m: MarketSummary): MarketSummary => ({
+  ...m,
+  priceSol: sig(m.priceSol),
+  priceUsd: sig(m.priceUsd),
+  change1h: sig(m.change1h),
+  change24h: sig(m.change24h),
+  volume1hSol: sig(m.volume1hSol),
+  volume24hSol: sig(m.volume24hSol),
+  volume24hUsd: sig(m.volume24hUsd),
+  marketCapUsd: sig(m.marketCapUsd),
+  liquiditySol: sig(m.liquiditySol),
+  liquidityUsd: sig(m.liquidityUsd),
+  score: sig(m.score),
+});
+
 let lastMarkets: MarketsResponse | null = null;
 let lastPool: PoolStats | null = null;
 let lastParams: ProtocolParams | null = null;
@@ -50,12 +67,13 @@ export async function homeSnapshot(): Promise<HomeSnapshot> {
     Promise.all(trending.map((m) => serverGet<CandlesResponse>(SPARK_PATH(m.mint), 300))),
     Promise.all(trending.slice(0, 3).map((m) => serverGet<MarketDetail>(`/markets/${encodeURIComponent(m.mint)}`, 30))),
   ]);
-  candles.forEach((c, i) => c && lastSparks.set(trending[i]!.mint, c.candles.map((k) => k.c)));
+  candles.forEach((c, i) => c && lastSparks.set(trending[i]!.mint, c.candles.map((k) => sig(k.c))));
   details.forEach((d) => d && lastDetails.set(d.mint, d));
   return {
     sparks: Object.fromEntries(trending.flatMap((m) => (lastSparks.has(m.mint) ? [[m.mint, lastSparks.get(m.mint)!]] : []))),
     details: trending.slice(0, 3).flatMap((m) => (lastDetails.has(m.mint) ? [lastDetails.get(m.mint)!] : [])),
-    markets: lastMarkets?.items ?? null,
+    // every home section reads only open markets, so the rest is not sent
+    markets: lastMarkets ? activeMarkets(lastMarkets.items).map(slim) : null,
     solUsd: lastMarkets?.solUsd ?? 0,
     updatedAt: lastMarkets?.updatedAt ?? 0,
     pool: lastPool,

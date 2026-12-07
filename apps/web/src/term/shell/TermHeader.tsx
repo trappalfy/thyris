@@ -32,7 +32,8 @@ export function BalanceChip() {
   const test = mode === "test";
   const value = account ? sol(lamportsToSol(BigInt(account.balance)), 2) : test ? "-" : "0.00";
   return (
-    <Link href="/app/portfolio" className="t-bal" data-mode={mode} aria-label={`Balance ${value} SOL, ${test ? "test funds" : "real SOL"}`}>
+    // no aria-label: the visible "0.00 SOL Test funds" is the name, so voice control can say what it sees
+    <Link href="/app/portfolio" className="t-bal" data-mode={mode} title="Free balance, open portfolio">
       <span className="v num">
         {value} <i>SOL</i>
       </span>

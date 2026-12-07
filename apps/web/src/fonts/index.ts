@@ -7,8 +7,8 @@ import localFont from "next/font/local";
  */
 export const fontDisplay = localFont({
   src: [
-    { path: "./newsreader-latin-opsz-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "./newsreader-latin-opsz-italic.woff2", weight: "200 800", style: "italic" },
+    { path: "./newsreader-latin-opsz-normal.woff2", weight: "300 400", style: "normal" },
+    { path: "./newsreader-latin-opsz-italic.woff2", weight: "300", style: "italic" },
   ],
   variable: "--ff-display",
   display: "swap",

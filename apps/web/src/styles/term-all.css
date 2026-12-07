@@ -1,0 +1,9 @@
+/*
+ * Terminal styles (/app only). Imported by app/app/layout.tsx, not globals.css, so the site and the
+ * docs do not download them. They read the same tokens from globals.css.
+ */
+@import "./term.css";
+@import "./term-shell.css";
+@import "./term-ticket.css";
+@import "./term-positions.css";
+@import "./term-vault.css";

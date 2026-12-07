@@ -34,7 +34,8 @@ export function HeroPhoto() {
   return (
     <div ref={ref} className="hero-photo" aria-hidden="true">
       <div className="hero-photo-img">
-        <Image src={portal} alt="" fill priority sizes="(max-width: 767px) 960px, max(100vw, 1325px)" quality={80} />
+        {/* a soft glow, so phones get a smaller file than the 906 px it is drawn at; it is the LCP image */}
+        <Image src={portal} alt="" fill preload fetchPriority="high" sizes="(max-width: 767px) 600px, max(100vw, 1325px)" quality={75} />
       </div>
     </div>
   );

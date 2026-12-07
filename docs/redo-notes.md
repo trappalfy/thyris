@@ -28,6 +28,27 @@ Checked in the order the spec gives, against the running mainnet indexer:
 
 **Fix** (`apps/web/src/lib/session.tsx`): `paperError` now holds the server's message and retries after 2, 5 and 10 s, then on the 15 s poll. The ticket, the account card and the positions area show the message with a `Try again` action. `GET /paper/:owner` creates the default account, so no separate "create" step is needed.
 
+## Performance (R5)
+
+Lighthouse 13.6, production build (`next build && next start`), live mainnet indexer behind it, default simulated throttling.
+
+| Page | Mobile | Desktop | CLS |
+|---|---|---|---|
+| `/` | 95-96 (HTTP/2), 86-91 (HTTP/1.1) | 100 | 0 |
+| `/docs`, `/docs/vault` | 100 | 100 | 0 |
+| `/app`, `/app/[mint]`, `/app/markets` | 100 | 100 | ≤ 0.021 |
+
+Accessibility, Best practices and SEO are 100 on every page measured.
+
+**Protocol.** `next start` serves HTTP/1.1. Lighthouse's simulation then charges a round trip to each of the ~30 requests the home makes before its largest paint, so the home score moves between 86 and 91 from run to run. Production hosting serves HTTP/2, and the same build behind a local HTTP/2 proxy scores 95-96 with LCP 2.9 s on every run. The HTTP/2 number is the one that matches the live site.
+
+**Changes that got the home from 78 to 95:**
+- Newsreader trimmed to the axes the site uses: weight 300-400 upright, 300 italic, optical size 18-72. 279 KB became 107 KB.
+- Film grain is a 128 px WebP tile (63 KB PNG became 7 KB).
+- The hero photo is the LCP image. It is now preloaded with `fetchpriority="high"`, and phones get a 1080 px file instead of 1920 px.
+- Terminal styles load only under `/app` (`styles/term-all.css`), so the site's CSS is about half the size.
+- The home snapshot sends only open markets, with numbers rounded to six significant digits. The HTML went from 47 KB to 39 KB gzipped.
+
 ## Licences
 
 - Lightweight Charts (TradingView), Apache-2.0. The in-chart logo is turned off and the chart's foot line links "Chart by TradingView" instead, as the library's attribution note allows.

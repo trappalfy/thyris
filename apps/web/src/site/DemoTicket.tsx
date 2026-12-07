@@ -93,7 +93,7 @@ export function DemoTicket({ initial, params }: { initial: MarketDetail[]; param
       )}
       <div className="tk-stack">
         <div className="tk-layer tk-l3" aria-hidden="true">
-          <Image src={portal} alt="" fill sizes="560px" className="tk-l3-img" />
+          <Image src={portal} alt="" fill sizes="(max-width: 767px) 380px, 560px" className="tk-l3-img" />
         </div>
         <div className="tk-layer tk-l2" aria-hidden="true" />
         <div className="tk-card">

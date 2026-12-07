@@ -15,7 +15,7 @@ function CopyMint({ mint }: { mint: string }) {
       type="button"
       className="t-copy num"
       title={mint}
-      aria-label={done ? "Mint address copied" : "Copy mint address"}
+      aria-label={`${shortAddress(mint)}, ${done ? "copied" : "copy mint address"}`}
       onClick={() =>
         void navigator.clipboard.writeText(mint).then(() => {
           setDone(true);

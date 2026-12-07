@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import type { MarketsResponse } from "@thyris/core";
 import { serverGet } from "@/lib/serverApi";
 import { TermShell } from "@/term/shell/TermShell";
+import "@/styles/term-all.css";
 
 export const metadata: Metadata = {
   title: "Trade",

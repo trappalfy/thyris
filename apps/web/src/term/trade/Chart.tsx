@@ -316,9 +316,9 @@ export function Chart({ mint, priceSol, lines = [] }: { mint: string; priceSol: 
             </>
           )}
         </div>
-        <div role="radiogroup" aria-label="Price unit" className="t-tf">
+        <div role="group" aria-label="Price unit" className="t-tf">
           {(["usd", "sol"] as const).map((u) => (
-            <button key={u} type="button" role="radio" aria-checked={unit === u} aria-pressed={unit === u} onClick={() => setUnit(u)}>
+            <button key={u} type="button" aria-pressed={unit === u} onClick={() => setUnit(u)}>
               {u.toUpperCase()}
             </button>
           ))}
