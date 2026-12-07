@@ -31,3 +31,10 @@ programs/**/deploy-keys/
 /THYRIS-*.md
 /thyris-brief/
 /thyris-redo/
+
+# Fontshare fonts (ITF Free Font License: no redistribution through a public repository);
+# apps/web/scripts/fetch-fonts.mjs downloads the official files before dev and build
+apps/web/src/fonts/fontshare/
+
+# QA overlays blend in the owner's target mockups from /thyris-redo, which stay out of git
+qa/**/*-vs-target*

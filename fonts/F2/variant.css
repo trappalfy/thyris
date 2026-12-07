@@ -1,0 +1,14 @@
+/* F2 · classic editorial: Bodoni Moda (headings), Hanken Grotesk (text), IBM Plex Mono (numbers). */
+@font-face { font-family: "F2 Display"; src: url(/__fonts/F2/display.woff2) format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "F2 Display"; src: url(/__fonts/F2/display-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "F2 Greek"; src: url(/__fonts/F2/greek.woff2) format("woff2"); font-weight: 100 900; font-style: italic; unicode-range: U+0370-03FF; }
+@font-face { font-family: "F2 Greek"; src: url(/__fonts/F2/greek.woff2) format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0370-03FF; }
+@font-face { font-family: "F2 UI"; src: url(/__fonts/F2/ui.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "F2 Mono"; src: url(/__fonts/F2/mono-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "F2 Mono"; src: url(/__fonts/F2/mono-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "F2 Mono"; src: url(/__fonts/F2/mono-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+html {
+  --ff-display: "F2 Display", "F2 Greek" !important;
+  --ff-ui: "F2 UI" !important;
+  --ff-mono: "F2 Mono" !important;
+}

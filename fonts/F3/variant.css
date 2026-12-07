@@ -1,0 +1,11 @@
+/* F3 · no serif: Host Grotesk (headings and text), Geist Mono (numbers). */
+@font-face { font-family: "F3 Sans"; src: url(/__fonts/F3/display.woff2) format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "F3 Sans"; src: url(/__fonts/F3/display-italic.woff2) format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "F3 Greek"; src: url(/__fonts/F3/greek.woff2) format("woff2"); font-weight: 100 900; font-style: italic; unicode-range: U+0370-03FF; }
+@font-face { font-family: "F3 Greek"; src: url(/__fonts/F3/greek.woff2) format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0370-03FF; }
+@font-face { font-family: "F3 Mono"; src: url(/__fonts/F3/mono.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+html {
+  --ff-display: "F3 Sans", "F3 Greek" !important;
+  --ff-ui: "F3 Sans" !important;
+  --ff-mono: "F3 Mono" !important;
+}

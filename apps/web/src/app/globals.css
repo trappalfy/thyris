@@ -10,7 +10,9 @@
  */
 @theme {
   --font-*: initial;
-  --font-display: var(--ff-display), Georgia, serif;
+  /* the Greek face comes first but covers only U+0370-03FF, so Latin text goes on to Zodiak; placed after
+     it, Greek would be drawn by the Times New Roman metric fallback that next/font adds to --ff-display */
+  --font-display: var(--ff-greek), var(--ff-display), Georgia, serif;
   --font-ui: var(--ff-ui), system-ui, sans-serif;
   --font-mono: var(--ff-mono), ui-monospace, monospace;
 
@@ -102,7 +104,7 @@ body {
   mix-blend-mode: overlay;
 }
 
-/* Display type: Newsreader at the 72 optical size, light. */
+/* Display type, light. The optical size setting applies to fonts that have that axis. */
 .display {
   font-family: var(--font-display);
   font-variation-settings: "opsz" 72;

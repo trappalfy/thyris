@@ -49,6 +49,31 @@ Accessibility, Best practices and SEO are 100 on every page measured.
 - Terminal styles load only under `/app` (`styles/term-all.css`), so the site's CSS is about half the size.
 - The home snapshot sends only open markets, with numbers rounded to six significant digits. The HTML went from 47 KB to 39 KB gzipped.
 
+## Fonts (R6)
+
+The owner chose variant F1 from `/fonts`:
+
+| Role | Font | Licence | Shipped |
+|---|---|---|---|
+| Headings | Zodiak Light, Light Italic, Regular | ITF Free Font License 2.0 | 70 KB |
+| Text | Switzer (variable) | ITF Free Font License 2.0 | 43 KB |
+| Numbers | JetBrains Mono, Latin, weights 400-600 | OFL | 29 KB |
+| Greek (θυρίς) | Noto Serif Display Italic, five letters | OFL | 1.5 KB |
+
+The Greek face is loaded only on pages that show Greek. Lighthouse with F1, on the same setup as the R5 table above:
+- Home on mobile scores 96 on every run over HTTP/2, with LCP 2.7 to 2.9 s.
+- Every other page scores 100.
+- CLS is at most 0.021.
+
+**Fontshare licence.** The ITF Free Font License allows self-hosting on our own site. It does not allow changing the files (subsetting or format conversion included). It does not allow redistributing them, a public repository included. The rules that follow from this:
+- Zodiak and Switzer are not in git. `apps/web/src/fonts/fontshare/` is in `.gitignore`.
+- `apps/web/scripts/fetch-fonts.mjs` downloads the official archives from `api.fontshare.com` before `dev` and `build`. It takes the `.woff2` files out unchanged, together with the licence text.
+- Each file is pinned by SHA-256. If Fontshare republishes a file, the build stops and says so: review the release, then update the pin.
+- `pnpm --filter @thyris/web fonts` runs the download on its own.
+- The build host needs outbound HTTPS to `api.fontshare.com`.
+
 ## Licences
 
 - Lightweight Charts (TradingView), Apache-2.0. The in-chart logo is turned off and the chart's foot line links "Chart by TradingView" instead, as the library's attribution note allows.
+- Zodiak, Switzer (Indian Type Foundry, Fontshare), ITF Free Font License 2.0. Fetched at build time and not redistributed, as above.
+- JetBrains Mono, Noto Serif Display, SIL Open Font License 1.1. The licence texts are next to the files in `apps/web/src/fonts/`.

@@ -1,6 +1,6 @@
 /*
  * Site pages outside the home page: docs, status, legal. Same tokens as the home page (§3.0):
- * display face for titles, Geist for reading, hairlines instead of boxes.
+ * display face for titles, the text face for reading, hairlines instead of boxes.
  */
 .page-main {
   min-height: 70svh;
