@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  Source of the social card (app/opengraph-image.png, app/twitter-image.png), 1200 x 630.
+  next/og cannot read the woff2 brand fonts, so the card is drawn here and saved as a static PNG:
+  open this file in Chromium at 1200 x 630 (device scale 1) and take a screenshot.
+  No tickers, no prices, nothing that goes stale.
+-->
+<html lang="en"><head><meta charset="utf-8"><title>Thyris card</title>
+<style>
+@font-face{font-family:Newsreader;src:url(../../src/fonts/newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal}
+@font-face{font-family:Newsreader;src:url(../../src/fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:Geist;src:url(../../src/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../src/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;background:#070B0A;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;overflow:hidden}
+.photo{position:absolute;inset:0;background:url(../../src/assets/portal-3200.jpg) 260px 46%/1500px auto no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#070B0A 0%,rgba(7,11,10,.96) 34%,rgba(7,11,10,.55) 58%,rgba(7,11,10,.12) 100%),linear-gradient(0deg,rgba(7,11,10,.7),rgba(7,11,10,0) 40%)}
+.grain{position:absolute;inset:0;background:url(../../public/img/grain.png);opacity:.06;mix-blend-mode:overlay}
+.copy{position:absolute;left:72px;top:64px;bottom:60px;width:820px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:14px;font-family:Newsreader;font-variation-settings:"opsz" 36;font-size:30px;color:#F6EEE6}
+.over{margin-top:auto;font-family:"Geist Mono";font-size:15px;letter-spacing:.16em;color:#8FA39E}
+h1{margin-top:22px;font-family:Newsreader;font-variation-settings:"opsz" 72;font-weight:300;font-size:70px;line-height:1;letter-spacing:-.03em;color:#F6EEE6}
+h1 em{display:block;font-style:italic;color:#C4E4E1}
+p{margin-top:28px;max-width:560px;font-family:Geist;font-size:21px;line-height:1.5;color:#A3B5B0}
+</style></head><body>
+<div class="card">
+  <div class="photo"></div><div class="shade"></div><div class="grain"></div>
+  <div class="copy">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 1000 1000"><g fill="#F6EEE6"><ellipse cx="305" cy="299.6" rx="211.5" ry="87.5" transform="rotate(134.83 305 299.6)"/><ellipse cx="695" cy="299.7" rx="211.5" ry="87.5" transform="rotate(45.17 695 299.7)"/><ellipse cx="305" cy="700.4" rx="211.5" ry="87.5" transform="rotate(45.16 305 700.4)"/><ellipse cx="695" cy="700.4" rx="211.5" ry="87.5" transform="rotate(134.84 695 700.4)"/></g></svg>Thyris</div>
+    <div class="over">POST-QUANTUM PERPETUALS ON SOLANA</div>
+    <h1>Every token that moves,<em>long or short.</em></h1>
+    <p>Perpetual markets on Solana's most active tokens. Your margin only leaves with a post-quantum signature.</p>
+  </div>
+</div>
+</body></html>

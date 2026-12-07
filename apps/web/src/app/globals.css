@@ -2,7 +2,9 @@
 @import "../styles/buttons.css";
 @import "../styles/site.css";
 @import "../styles/sections.css";
+@import "../styles/pages.css";
 @import "../styles/term.css";
+@import "../styles/term-shell.css";
 @import "../styles/term-ticket.css";
 @import "../styles/term-positions.css";
 @import "../styles/term-vault.css";
@@ -25,7 +27,7 @@
   --color-line-2: #263935;
   --color-text: #e7f0ed;
   --color-muted: #8fa39e;
-  --color-dim: #5e716c;
+  --color-dim: #6f857f;
   --color-ice: #c4e4e1;
   --color-rim: #f6eee6;
   --color-long: #7fd9b8;
@@ -47,7 +49,8 @@
   --line-2: #263935;
   --text: #e7f0ed;
   --muted: #8fa39e;
-  --dim: #5e716c;
+  /* §3.0 gave #5e716c; raised to #6f857f so small labels pass WCAG AA (4.5:1) on every surface (R5) */
+  --dim: #6f857f;
   --ice: #c4e4e1;
   --rim: #f6eee6;
   --long: #7fd9b8;

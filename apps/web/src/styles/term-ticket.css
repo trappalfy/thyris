@@ -1,1 +1,277 @@
-/* filled in R4 */
+/*
+ * Order ticket (THYRIS-REDO §4.3), after the card in target/sections/how-ticket.png.
+ * Built on the terminal primitives in term.css (.t-seg, .t-field, .t-chip, .t-range, .t-rows, .t-note).
+ * Right column 360 px, or full width inside the mobile bottom sheet. The column (.t-col-r-in) and the
+ * sheet (.t-sheet-pad) already pad it, so the ticket itself has no outer padding.
+ */
+.otk {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+}
+.otk-sec {
+  margin-top: 16px;
+}
+.otk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+.otk-dim {
+  color: var(--dim);
+}
+
+/* Long / Short: two rectangular halves in one frame, active side 14% of its colour */
+.t-seg.otk-side {
+  padding: 4px;
+}
+.t-seg.otk-side > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 50px;
+  font-size: 15px;
+}
+.otk-side .otk-px {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--dim);
+  transition: color 180ms var(--ease);
+}
+.t-seg.otk-side > button[data-side="long"][aria-checked="true"] {
+  background: rgba(127, 217, 184, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(127, 217, 184, 0.35);
+  color: var(--long);
+}
+.t-seg.otk-side > button[data-side="short"][aria-checked="true"] {
+  background: rgba(232, 150, 138, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(232, 150, 138, 0.35);
+  color: var(--short);
+}
+.otk-side > button[aria-checked="true"] .otk-px {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* margin: Available in the label row, the unit is a small switch inside the field */
+.otk-avail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.otk-avail .num {
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.t-field.otk-amt {
+  height: 58px;
+  padding: 0 10px 0 16px;
+}
+.t-field.otk-amt input {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.otk-amt .otk-alt {
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.otk-unit {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.otk-unit:hover {
+  border-color: var(--ice);
+  color: var(--text);
+}
+.otk-unit:disabled {
+  cursor: default;
+  border-color: transparent;
+}
+.otk-pcts {
+  margin-top: 8px;
+}
+
+/* leverage */
+.otk-levval {
+  font-size: 13px;
+  color: var(--text);
+}
+.otk-lev .t-chip {
+  height: 34px;
+  font-size: 13px;
+}
+.t-range.otk-range {
+  margin-top: 6px;
+}
+.t-range.otk-range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* order type + slippage */
+.otk-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.otk-type .t-seg {
+  width: 168px;
+}
+.otk-slipbtn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 180ms var(--ease);
+}
+.otk-slipbtn:hover,
+.otk-slipbtn[aria-expanded="true"] {
+  color: var(--text);
+}
+.otk-slipbtn .num {
+  color: var(--text);
+}
+.otk-slip {
+  margin-top: 10px;
+}
+.otk-slip .t-chips {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+  grid-auto-flow: row;
+}
+.t-field.otk-own {
+  height: 32px;
+  gap: 4px;
+  padding: 0 8px;
+  border-color: var(--line);
+  border-radius: 5px;
+}
+.t-field.otk-own input {
+  font-size: 12.5px;
+}
+.otk-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+/* price fields: limit, take profit, stop loss */
+.otk-pf > label {
+  display: block;
+  margin-bottom: 6px;
+}
+.otk-pf .t-field {
+  height: 40px;
+}
+.otk-pf .t-field input,
+.t-field.otk-own input {
+  width: 100%;
+}
+.otk-pf .t-field input {
+  font-size: 14px;
+}
+.otk-pf .otk-sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.otk-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.otk-checks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* summary */
+.t-rows.otk-sum {
+  margin-top: 18px;
+}
+.t-rows.otk-sum > div {
+  min-height: 29px;
+}
+.otk-sum dt {
+  white-space: nowrap;
+}
+.otk-sum dd .otk-dim,
+.otk-sum dd .down {
+  margin-left: 6px;
+}
+
+/* main button: the bezel ring sits 6 px outside the pill, so keep room around it */
+.tb.otk-go {
+  width: 100%;
+  margin-top: 22px;
+}
+.otk-go .num {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.otk-msg {
+  margin-top: 14px;
+}
+.otk-msg .t-link {
+  margin-left: 6px;
+}
+.otk-fine {
+  margin-top: 14px;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* first Real SOL order: asked once, in place of the main button */
+.t-note.otk-confirm {
+  margin-top: 22px;
+  padding: 14px;
+  color: var(--muted);
+}
+.otk-confirm p + p {
+  margin-top: 6px;
+}
+.otk-confirm .otk-lead {
+  font-size: 13.5px;
+  color: var(--text);
+}
+.otk-confirm-act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.otk-confirm-act .tb {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .otk-type .t-seg {
+    width: 50%;
+  }
+}
