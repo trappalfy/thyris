@@ -33,6 +33,17 @@ describe("image proxy guards", () => {
     expect(ipfsToGateway("https://x.example/a.png", g)).toBe("https://x.example/a.png");
   });
 
+  it("moves links on other IPFS gateways to ours (content is addressed by hash)", () => {
+    const g = "https://gw.example/ipfs/";
+    const v0 = "QmS5UmbgwGc1kLngYQRtg3CVv69USZK1he6KFjY6ApRb6a";
+    const v1 = "bafkreiazow2ooni7wmovpozccvoebsugs7zxjf6c7v5sxk33hmctljqasy";
+    expect(ipfsToGateway(`https://ipfs.io/ipfs/${v0}`, g)).toBe(`https://gw.example/ipfs/${v0}`);
+    expect(ipfsToGateway(`https://pump.mypinata.cloud/ipfs/${v1}/img.png?x=1`, g)).toBe(`https://gw.example/ipfs/${v1}/img.png?x=1`);
+    expect(ipfsToGateway(`https://${v1}.ipfs.dweb.link/`, g)).toBe(`https://gw.example/ipfs/${v1}`);
+    // a path that only looks like IPFS is left alone
+    expect(ipfsToGateway("https://x.example/ipfs/not-a-cid", g)).toBe("https://x.example/ipfs/not-a-cid");
+  });
+
   it("only fetches https from public hosts", async () => {
     await expect(assertPublicHttps("http://example.com/a.png")).rejects.toThrow("not https");
     await expect(assertPublicHttps("https://localhost/a.png")).rejects.toThrow();

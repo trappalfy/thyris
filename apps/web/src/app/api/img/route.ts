@@ -34,7 +34,7 @@ const apiOrigin = (() => {
 const ALLOWED = new Set(
   [
     hostOf(process.env.NEXT_PUBLIC_API_URL),
-    hostOf(process.env.IPFS_GATEWAY || "https://ipfs.io/ipfs/"),
+    ...(process.env.IPFS_GATEWAY || "https://ipfs.filebase.io/ipfs/,https://gateway.pinata.cloud/ipfs/").split(",").map((g) => hostOf(g.trim())),
     ...(process.env.IMG_ALLOWED_HOSTS || "").split(",").map((h) => h.trim().toLowerCase()),
   ].filter((h): h is string => Boolean(h)),
 );

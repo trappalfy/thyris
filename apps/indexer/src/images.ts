@@ -1,7 +1,9 @@
 /**
  * Token image proxy (§10): GET /img/:mint.webp. Source URLs come from our own market data, never
- * from the client. The token's Metaplex metadata (uri -> JSON -> image) is tried first, then the
- * GeckoTerminal image. ipfs:// links are rewritten to the configured https gateway.
+ * from the client. The token's metadata (Metaplex or Token-2022: uri -> JSON -> image) is tried first, then
+ * the GeckoTerminal image. Every IPFS link (ipfs://, a path gateway such as https://ipfs.io/ipfs/CID, or a
+ * subdomain gateway) is fetched through the configured gateways in order: content is addressed by its
+ * hash, so any gateway serves the same bytes. ipfs.io and dweb.link stopped serving servers in 2026.
  * https only, private/loopback hosts refused, 5 s timeout, 3 MB cap,
  * png/jpeg/webp/gif by magic bytes (never SVG), re-encoded by sharp to a 128x128 WebP.
  * Disk cache in apps/indexer/.cache/img plus an in-memory LRU.
@@ -20,18 +22,41 @@ export const IMG_SIZE = 128;
 export const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const MAX_JSON_BYTES = 64 * 1024;
 const TIMEOUT_MS = 5000;
-const FAIL_TTL_MS = 30 * 60 * 1000;
+/** After a failure a mint is not retried for 2, then 10, then 30 minutes. */
+const FAIL_BACKOFF_MS = [2 * 60_000, 10 * 60_000, 30 * 60_000];
 
 export interface ImageSource {
   imageUrl: string | null;
   metadataUri: string | null;
 }
 
-/** ipfs://CID/path (or ipfs://ipfs/CID/path) -> {gateway}CID/path; other links unchanged. */
+/** CIDv0 (Qm + 44 base58) or CIDv1 in base32 (b...). */
+const CID_RE = /^(Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{20,})$/;
+
+/**
+ * "CID/path" for an IPFS link: ipfs://CID/path, ipfs://ipfs/CID/path, https://any.host/ipfs/CID/path
+ * or https://CID.ipfs.any.host/path. null for anything else.
+ */
+export function ipfsPath(u: string): string | null {
+  if (u.startsWith("ipfs://")) return u.slice("ipfs://".length).replace(/^ipfs\//, "") || null;
+  let url: URL;
+  try {
+    url = new URL(u);
+  } catch {
+    return null;
+  }
+  const m = url.pathname.match(/^\/ipfs\/([^/]+)(\/.*)?$/);
+  if (m && CID_RE.test(m[1]!)) return `${m[1]}${m[2] ?? ""}${url.search}`;
+  const sub = url.hostname.match(/^([^.]+)\.ipfs\./);
+  if (sub && CID_RE.test(sub[1]!)) return `${sub[1]}${url.pathname === "/" ? "" : url.pathname}${url.search}`;
+  return null;
+}
+
+/** An IPFS link on the given gateway; other links unchanged. */
 export function ipfsToGateway(u: string, gateway: string): string {
-  if (!u.startsWith("ipfs://")) return u;
-  const rest = u.slice("ipfs://".length).replace(/^ipfs\//, "");
-  return `${gateway.endsWith("/") ? gateway : `${gateway}/`}${rest}`;
+  const p = ipfsPath(u);
+  if (p === null) return u;
+  return `${gateway.endsWith("/") ? gateway : `${gateway}/`}${p}`;
 }
 
 export type ImageKind = "png" | "jpeg" | "gif" | "webp";
@@ -166,7 +191,7 @@ export async function toThumbnail(input: Buffer): Promise<Buffer> {
 
 export class ImageProxy {
   private mem = new Lru<string, Buffer>(400);
-  private failed = new Lru<string, number>(5000);
+  private failed = new Lru<string, { until: number; n: number }>(5000);
   private inflight = new Map<string, Promise<Buffer | null>>();
   private ready: Promise<void>;
   served = 0;
@@ -174,7 +199,8 @@ export class ImageProxy {
   constructor(
     private readonly dir: string,
     private readonly log: Logger,
-    private readonly ipfsGateway: string,
+    /** tried in order for IPFS content */
+    private readonly ipfsGateways: string[],
     private readonly sourceFor: (mint: string) => ImageSource | null,
   ) {
     this.ready = mkdir(dir, { recursive: true }).then(() => undefined);
@@ -205,8 +231,8 @@ export class ImageProxy {
     } catch {
       /* not cached */
     }
-    const until = this.failed.get(mint);
-    if (until && until > Date.now()) return null;
+    const fail = this.failed.get(mint);
+    if (fail && fail.until > Date.now()) return null;
     const src = this.sourceFor(mint);
     if (!src) return null;
     try {
@@ -222,24 +248,40 @@ export class ImageProxy {
       await writeFile(tmp, out);
       await rename(tmp, this.file(mint));
       this.mem.set(mint, out);
+      this.failed.delete(mint);
       return out;
     } catch (e) {
-      this.failed.set(mint, Date.now() + FAIL_TTL_MS);
+      const n = (fail?.n ?? 0) + 1;
+      this.failed.set(mint, { until: Date.now() + FAIL_BACKOFF_MS[Math.min(n, FAIL_BACKOFF_MS.length) - 1]!, n });
       this.log.debug({ mint, err: errMsg(e) }, "image unavailable");
       return null;
     }
   }
 
+  /** IPFS links go through each gateway in turn until one answers; other links are fetched as they are. */
+  private async fetchVia(url: string, maxBytes: number, accept: string): Promise<{ body: Buffer; type: string }> {
+    if (ipfsPath(url) === null) return fetchLimited(url, maxBytes, accept);
+    let last: unknown = new Error("no IPFS gateway configured");
+    for (const g of this.ipfsGateways) {
+      try {
+        return await fetchLimited(ipfsToGateway(url, g), maxBytes, accept);
+      } catch (e) {
+        last = e;
+      }
+    }
+    throw last;
+  }
+
   private async fetchImage(url: string): Promise<Buffer> {
-    const { body } = await fetchLimited(url, MAX_IMAGE_BYTES, "image/png,image/jpeg,image/webp,image/gif");
+    const { body } = await this.fetchVia(url, MAX_IMAGE_BYTES, "image/png,image/jpeg,image/webp,image/gif");
     return toThumbnail(body);
   }
 
   private async imageFromMetadata(uri: string): Promise<string | null> {
-    const { body } = await fetchLimited(ipfsToGateway(uri, this.ipfsGateway), MAX_JSON_BYTES, "application/json");
+    const { body } = await this.fetchVia(uri, MAX_JSON_BYTES, "application/json");
     const j = JSON.parse(body.toString("utf8")) as { image?: unknown };
     if (typeof j.image !== "string") return null;
-    const image = ipfsToGateway(j.image.trim(), this.ipfsGateway);
-    return image.startsWith("https://") ? image : null;
+    const image = j.image.trim();
+    return ipfsPath(image) !== null || image.startsWith("https://") ? image : null;
   }
 }

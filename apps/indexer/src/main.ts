@@ -127,7 +127,7 @@ async function main() {
     programId: cfg.pumpswapProgramId,
     tickMs: cfg.priceTickMs,
   });
-  const images = new ImageProxy(cfg.imgCacheDir, log, cfg.ipfsGateway, (mint) => {
+  const images = new ImageProxy(cfg.imgCacheDir, log, cfg.ipfsGateways, (mint) => {
     const m = store.get(mint);
     return m ? { imageUrl: m.meta.imageSource, metadataUri: m.meta.metadataUri } : null;
   });
