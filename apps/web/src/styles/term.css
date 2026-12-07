@@ -1,0 +1,455 @@
+/*
+ * Terminal (/app) primitives, THYRIS-REDO §4. Density after A2 (Hyperliquid), mono details and thin
+ * frames after A4 (Lighter). Columns are separated by hairlines, not floating cards.
+ * Every terminal component builds on these classes; component files add their own small blocks.
+ */
+.term {
+  --warn: #e2c08d;
+  --panel: #0a100f;
+  --t-head: 64px;
+  --t-status: 28px;
+}
+
+/* labels and text */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.t-muted {
+  color: var(--muted);
+}
+.t-empty {
+  padding: 28px 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* panel: a column or a block inside one, with a hairline head */
+.t-panel {
+  background: var(--bg);
+  min-width: 0;
+  min-height: 0;
+}
+.t-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* text tabs with an ice underline */
+.t-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+.t-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition:
+    color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+.t-tab:hover {
+  color: var(--text);
+}
+.t-tab[aria-selected="true"],
+.t-tab[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--ice);
+}
+.t-tab .n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* segmented control (two or three equal halves in one frame) */
+.t-seg {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  background: #0a1110;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px;
+}
+.t-seg > button {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.t-seg > button:hover {
+  color: var(--text);
+}
+.t-seg > button[aria-checked="true"],
+.t-seg > button[aria-selected="true"] {
+  background: rgba(196, 228, 225, 0.08);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(196, 228, 225, 0.22);
+}
+
+/* fields */
+.t-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: transparent;
+  transition: border-color 180ms var(--ease);
+}
+.t-field:focus-within {
+  border-color: var(--ice);
+}
+.t-field[data-invalid] {
+  border-color: rgba(232, 150, 138, 0.6);
+}
+.t-field input,
+.t-field textarea {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+.t-field input::placeholder {
+  color: var(--dim);
+}
+.t-field .unit {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* small selectable chips (leverage, percentages, slippage) */
+.t-chips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+.t-chip {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.t-chip:hover {
+  color: var(--text);
+}
+.t-chip[aria-checked="true"],
+.t-chip[aria-pressed="true"] {
+  border-color: var(--ice);
+  color: var(--text);
+}
+.t-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* checkbox and switch rows */
+.t-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.t-check input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  display: grid;
+  place-content: center;
+}
+.t-check input:checked {
+  border-color: var(--ice);
+  background: var(--ice);
+}
+.t-check input:checked::after {
+  content: "";
+  width: 7px;
+  height: 4px;
+  border: solid #071010;
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+/* range slider */
+.t-range {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.t-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--ice) var(--fill, 0%), var(--line-2) var(--fill, 0%));
+  border-radius: 1px;
+}
+.t-range::-moz-range-track {
+  height: 2px;
+  background: var(--line-2);
+}
+.t-range::-moz-range-progress {
+  height: 2px;
+  background: var(--ice);
+}
+.t-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--rim);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--ice);
+}
+.t-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rim);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--ice);
+}
+
+/* hairline summary rows: label left, mono value right */
+.t-rows {
+  border-top: 1px solid var(--line);
+}
+.t-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(27, 42, 39, 0.6);
+}
+.t-rows dd {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  text-align: right;
+}
+
+/* tables (positions, orders, trades, markets page) */
+.t-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.t-table th {
+  height: 34px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.t-table td {
+  height: 46px;
+  padding: 0 12px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  border-bottom: 1px solid rgba(27, 42, 39, 0.6);
+  white-space: nowrap;
+}
+.t-table th:first-child,
+.t-table td:first-child {
+  text-align: left;
+  padding-left: 16px;
+}
+.t-table tr:hover td {
+  background: rgba(196, 228, 225, 0.025);
+}
+
+/* banners above the ticket or under the header */
+.t-note {
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.t-note[data-tone="info"] {
+  border-color: rgba(196, 228, 225, 0.25);
+  color: var(--ice);
+  background: rgba(196, 228, 225, 0.04);
+}
+.t-note[data-tone="warn"] {
+  border-color: rgba(226, 192, 141, 0.35);
+  color: var(--warn);
+  background: rgba(226, 192, 141, 0.05);
+}
+.t-note[data-tone="error"] {
+  border-color: rgba(232, 150, 138, 0.4);
+  color: var(--short);
+  background: rgba(232, 150, 138, 0.05);
+}
+.t-note .act {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+/* plain text button (inline actions: Close, Cancel, Copy) */
+.t-link {
+  font-size: 12.5px;
+  color: var(--ice);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(196, 228, 225, 0.35);
+  cursor: pointer;
+}
+.t-link:hover {
+  text-decoration-color: var(--ice);
+}
+.t-link:disabled {
+  color: var(--dim);
+  cursor: default;
+  text-decoration: none;
+}
+
+/* side tags */
+.t-side {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.t-side[data-side="long"] {
+  color: var(--long);
+}
+.t-side[data-side="short"] {
+  color: var(--short);
+}
+
+/* modal and bottom sheet */
+.t-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.t-modal-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 5, 0.72);
+  animation: t-fade 180ms var(--ease);
+}
+.t-modal-box {
+  position: relative;
+  width: calc(100% - 32px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  animation: rise 300ms var(--ease) both;
+}
+.t-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.t-modal-head h2 {
+  font-size: 15px;
+  color: var(--text);
+}
+.t-modal-x {
+  margin-right: -6px;
+  padding: 6px;
+  color: var(--muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.t-modal-x:hover {
+  color: var(--text);
+}
+.t-modal-handle {
+  display: none;
+}
+@keyframes t-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 767px) {
+  .t-modal[data-sheet] {
+    align-items: flex-end;
+  }
+  .t-modal[data-sheet] .t-modal-box {
+    width: 100%;
+    max-width: none !important;
+    max-height: 88dvh;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .t-modal[data-sheet] .t-modal-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 2px;
+    background: var(--line-2);
+  }
+}

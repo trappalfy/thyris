@@ -2,6 +2,10 @@
 @import "../styles/buttons.css";
 @import "../styles/site.css";
 @import "../styles/sections.css";
+@import "../styles/term.css";
+@import "../styles/term-ticket.css";
+@import "../styles/term-positions.css";
+@import "../styles/term-vault.css";
 
 /*
  * Thyris design tokens (THYRIS-REDO §3.0). Tailwind v4 reads the same values through @theme.

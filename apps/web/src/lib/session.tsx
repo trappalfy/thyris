@@ -12,7 +12,7 @@ import {
   type ProtocolParams,
 } from "@thyris/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { env } from "@/lib/env";
 import { useProtocolParams } from "@/lib/params";
 import { useStream } from "@/lib/stream";
@@ -40,7 +40,12 @@ interface Session {
   /** paper owner: wallet address, or an anonymous id kept in this browser */
   owner: string | null;
   paper: PaperAccount | null;
-  paperError: boolean;
+  /**
+   * Why the Test funds account did not load, in the indexer's words (e.g. 503 "Test funds are starting
+   * up..." while the engine takes the lead, or a network error). null when loaded. The session retries
+   * on its own after 2, 5 and 10 s; `refreshPaper` retries now.
+   */
+  paperError: string | null;
   refreshPaper: () => void;
   resetPaper: () => Promise<void>;
   solUsd: number;
@@ -87,6 +92,18 @@ function stored<T extends string>(key: string, allowed: readonly T[], fallback: 
   if (typeof window === "undefined") return fallback;
   const v = localStorage.getItem(key) as T | null;
   return v && allowed.includes(v) ? v : fallback;
+}
+
+/** The indexer answers errors as {"error": "..."} or plain text. */
+function parseError(body: string): string {
+  try {
+    const j = JSON.parse(body) as { error?: unknown; message?: unknown };
+    if (typeof j.error === "string") return j.error;
+    if (typeof j.message === "string") return j.message;
+  } catch {
+    /* plain text */
+  }
+  return body.slice(0, 160) || "The test account did not load.";
 }
 
 function anonId(): string {
@@ -137,19 +154,35 @@ export function AppProvider({ children, initialMarkets = null }: { children: Rea
 
   // ---------------------------------------------------------------- paper account
   const [paper, setPaper] = useState<PaperAccount | null>(null);
-  const [paperError, setPaperError] = useState(false);
+  const [paperError, setPaperError] = useState<string | null>(null);
+  const paperRetries = useRef(0);
+  const paperRetryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const refreshPaper = useCallback(() => {
-    if (!owner || !env.apiUrl) return;
+    if (!owner) return;
+    if (!env.apiUrl) return setPaperError("Test funds are not configured on this site.");
+    if (paperRetryTimer.current) clearTimeout(paperRetryTimer.current);
     api
       .paperAccount(owner)
       .then((a) => {
+        paperRetries.current = 0;
         setPaper(a);
-        setPaperError(false);
+        setPaperError(null);
       })
-      .catch(() => setPaperError(true));
+      .catch((e: unknown) => {
+        const msg = e instanceof ApiError && e.status > 0 ? parseError(e.message) : "Can't reach the price server.";
+        setPaperError(msg);
+        // quick retries for the usual cause: the engine is still starting up
+        const delays = [2000, 5000, 10_000];
+        const d = delays[paperRetries.current++];
+        if (d) paperRetryTimer.current = setTimeout(() => refreshPaper(), d);
+      });
   }, [owner]);
+  useEffect(() => () => {
+    if (paperRetryTimer.current) clearTimeout(paperRetryTimer.current);
+  }, []);
   useEffect(() => {
     setPaper(null);
+    paperRetries.current = 0;
     refreshPaper();
     const t = setInterval(refreshPaper, 15_000);
     return () => clearInterval(t);
