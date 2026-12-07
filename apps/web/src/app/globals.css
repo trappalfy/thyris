@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "../styles/buttons.css";
+@import "../styles/site.css";
+@import "../styles/sections.css";
 
 /*
  * Thyris design tokens (THYRIS-REDO §3.0). Tailwind v4 reads the same values through @theme.

@@ -25,10 +25,14 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // no generated AGENTS.md in the repo
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   pageExtensions: ["ts", "tsx", "mdx"],
   transpilePackages: ["@thyris/core", "@thyris/pq", "@thyris/sdk"],
   // next/image serves the portal photo as AVIF/WebP at the sizes the layout asks for (§3.2)
-  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 60 * 60 * 24 * 30, deviceSizes: [390, 640, 828, 1080, 1280, 1440, 1920, 2560, 3200] },
+  devIndicators: false,
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 80], minimumCacheTTL: 60 * 60 * 24 * 30, deviceSizes: [390, 640, 828, 1080, 1280, 1440, 1920, 2560, 3200] },
   async headers() {
     return [
       {

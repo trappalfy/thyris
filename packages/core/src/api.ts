@@ -90,6 +90,10 @@ export interface PoolStats {
   utilization: number;
   /** 7-day return as a fraction, null until there is a week of history */
   return7d: number | null;
+  /** trading and borrow fees the pool earned in the last 7 days, SOL; null until the pool is live */
+  fees7dSol: number | null;
+  /** SOL value of one LP share; null until the pool is live */
+  lpShareValueSol: number | null;
   lockedSol: number;
   equitySol: number;
   lpOpen: boolean;

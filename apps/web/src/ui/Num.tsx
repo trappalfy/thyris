@@ -49,12 +49,19 @@ export function Price({ value, prefix = "", suffix = "", roll = false, className
   const p = priceParts(value);
   if (!p) return <span className={`num ${className ?? ""}`}>-</span>;
   const head = `${p.sign}${prefix}${p.head}`;
+  const text = priceText(value, prefix);
   return (
-    <span className={`num ${className ?? ""}`} title={priceText(value, prefix)}>
-      {roll ? <Roll text={head} value={value ?? undefined} /> : head}
-      {p.zeros !== null && <sub>{p.zeros}</sub>}
-      {roll ? <Roll text={p.tail} value={value ?? undefined} /> : p.tail}
-      {suffix}
+    <span className={`num ${className ?? ""}`} title={text}>
+      <span className="sr-only">
+        {text}
+        {suffix}
+      </span>
+      <span aria-hidden="true">
+        {roll ? <Roll text={head} value={value ?? undefined} /> : head}
+        {p.zeros !== null && <sub>{p.zeros}</sub>}
+        {roll ? <Roll text={p.tail} value={value ?? undefined} /> : p.tail}
+        {suffix}
+      </span>
     </span>
   );
 }

@@ -49,7 +49,7 @@ const DETAIL_KEYS = keysOf<MarketDetail>()([
   "score", "listed", "updatedAt", "oracle", "oi",
 ]);
 const POOL_KEYS = keysOf<PoolStats>()([
-  "tvlSol", "utilization", "return7d", "lockedSol", "equitySol", "lpOpen", "live", "markets", "limits", "paper", "updatedAt",
+  "tvlSol", "utilization", "return7d", "fees7dSol", "lpShareValueSol", "lockedSol", "equitySol", "lpOpen", "live", "markets", "limits", "paper", "updatedAt",
 ]);
 const ACCOUNT_KEYS = keysOf<PaperAccount>()(["owner", "balance", "positions", "orders", "trades"]);
 const POSITION_KEYS = keysOf<PaperPosition>()([

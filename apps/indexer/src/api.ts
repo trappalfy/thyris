@@ -156,6 +156,8 @@ export function buildPoolStats(p: ProtocolParams, lpOpen: boolean, engine: Paper
     tvlSol: 0,
     utilization: 0,
     return7d: null,
+    fees7dSol: null,
+    lpShareValueSol: null,
     lockedSol: 0,
     equitySol: 0,
     lpOpen,
