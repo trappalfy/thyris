@@ -1,7 +1,9 @@
 /**
  * Token image proxy (§10): GET /img/:mint.webp. Source URLs come from our own market data, never
- * from the client. https only, private/loopback hosts refused, 5 s timeout, 3 MB cap,
- * png/jpeg/webp/gif by magic bytes (never SVG), re-encoded by sharp to a 96x96 WebP.
+ * from the client. The token's Metaplex metadata (uri -> JSON -> image) is tried first, then the
+ * GeckoTerminal image. ipfs:// links are rewritten to the configured https gateway.
+ * https only, private/loopback hosts refused, 5 s timeout, 3 MB cap,
+ * png/jpeg/webp/gif by magic bytes (never SVG), re-encoded by sharp to a 128x128 WebP.
  * Disk cache in apps/indexer/.cache/img plus an in-memory LRU.
  */
 import dns from "node:dns";
@@ -14,7 +16,7 @@ import sharp from "sharp";
 import type { Logger } from "./log";
 import { Lru, errMsg } from "./util";
 
-export const IMG_SIZE = 96;
+export const IMG_SIZE = 128;
 export const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const MAX_JSON_BYTES = 64 * 1024;
 const TIMEOUT_MS = 5000;
@@ -23,6 +25,13 @@ const FAIL_TTL_MS = 30 * 60 * 1000;
 export interface ImageSource {
   imageUrl: string | null;
   metadataUri: string | null;
+}
+
+/** ipfs://CID/path (or ipfs://ipfs/CID/path) -> {gateway}CID/path; other links unchanged. */
+export function ipfsToGateway(u: string, gateway: string): string {
+  if (!u.startsWith("ipfs://")) return u;
+  const rest = u.slice("ipfs://".length).replace(/^ipfs\//, "");
+  return `${gateway.endsWith("/") ? gateway : `${gateway}/`}${rest}`;
 }
 
 export type ImageKind = "png" | "jpeg" | "gif" | "webp";
@@ -144,7 +153,7 @@ async function fetchLimited(url: string, maxBytes: number, accept: string): Prom
   throw new Error("too many redirects");
 }
 
-/** Re-encode any accepted image to a 96x96 WebP (first frame only for animations). */
+/** Re-encode any accepted image to a 128x128 WebP (first frame only for animations). */
 export async function toThumbnail(input: Buffer): Promise<Buffer> {
   const kind = sniffImage(input);
   if (!kind) throw new Error("unsupported image type");
@@ -165,13 +174,15 @@ export class ImageProxy {
   constructor(
     private readonly dir: string,
     private readonly log: Logger,
+    private readonly ipfsGateway: string,
     private readonly sourceFor: (mint: string) => ImageSource | null,
   ) {
     this.ready = mkdir(dir, { recursive: true }).then(() => undefined);
   }
 
   private file(mint: string) {
-    return path.join(this.dir, `${mint}.webp`);
+    // the size is part of the name so a size change never serves stale thumbnails
+    return path.join(this.dir, `${mint}.${IMG_SIZE}.webp`);
   }
 
   /** WebP bytes for a mint, or null when there is no usable image. */
@@ -199,13 +210,13 @@ export class ImageProxy {
     const src = this.sourceFor(mint);
     if (!src) return null;
     try {
-      let url = src.imageUrl;
       let out: Buffer | null = null;
-      if (url) out = await this.fetchImage(url).catch((e: unknown) => (this.log.debug({ mint, err: errMsg(e) }, "image source failed"), null));
-      if (!out && src.metadataUri) {
-        url = await this.imageFromMetadata(src.metadataUri);
-        if (url) out = await this.fetchImage(url);
+      if (src.metadataUri) {
+        out = await this.imageFromMetadata(src.metadataUri)
+          .then((url) => (url ? this.fetchImage(url) : null))
+          .catch((e: unknown) => (this.log.debug({ mint, err: errMsg(e) }, "metadata image failed"), null));
       }
+      if (!out && src.imageUrl) out = await this.fetchImage(src.imageUrl);
       if (!out) throw new Error("no image");
       const tmp = `${this.file(mint)}.${process.pid}.tmp`;
       await writeFile(tmp, out);
@@ -225,8 +236,10 @@ export class ImageProxy {
   }
 
   private async imageFromMetadata(uri: string): Promise<string | null> {
-    const { body } = await fetchLimited(uri, MAX_JSON_BYTES, "application/json");
+    const { body } = await fetchLimited(ipfsToGateway(uri, this.ipfsGateway), MAX_JSON_BYTES, "application/json");
     const j = JSON.parse(body.toString("utf8")) as { image?: unknown };
-    return typeof j.image === "string" && j.image.startsWith("https://") ? j.image : null;
+    if (typeof j.image !== "string") return null;
+    const image = ipfsToGateway(j.image.trim(), this.ipfsGateway);
+    return image.startsWith("https://") ? image : null;
   }
 }

@@ -54,6 +54,8 @@ const EnvSchema = z.object({
   INDEXER_PRICE_TICK_MS: z.coerce.number().int().min(250).max(60_000).default(1000),
   INDEXER_DISCOVERY_MS: z.coerce.number().int().min(30_000).default(180_000),
   INDEXER_IMG_CACHE_DIR: z.string().default(".cache/img"),
+  /** https gateway that ipfs:// token metadata and image links are rewritten to */
+  IPFS_GATEWAY: z.url().default("https://ipfs.io/ipfs/"),
   INDEXER_LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   INDEXER_INSTANCE_ID: optionalString,
   TEST_BALANCE_SOL: decimalString("10"),
@@ -86,6 +88,7 @@ export interface Config {
   priceTickMs: number;
   discoveryMs: number;
   imgCacheDir: string;
+  ipfsGateway: string;
   logLevel: "fatal" | "error" | "warn" | "info" | "debug" | "trace" | "silent";
   instanceId: string;
   testBalanceLamports: bigint;
@@ -128,6 +131,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     priceTickMs: e.INDEXER_PRICE_TICK_MS,
     discoveryMs: e.INDEXER_DISCOVERY_MS,
     imgCacheDir: path.resolve(PACKAGE_ROOT, e.INDEXER_IMG_CACHE_DIR),
+    ipfsGateway: e.IPFS_GATEWAY.endsWith("/") ? e.IPFS_GATEWAY : `${e.IPFS_GATEWAY}/`,
     logLevel: e.INDEXER_LOG_LEVEL,
     instanceId: e.INDEXER_INSTANCE_ID ?? `indexer-${process.pid}-${Math.random().toString(36).slice(2, 8)}`,
     testBalanceLamports: solToLamports(e.TEST_BALANCE_SOL),

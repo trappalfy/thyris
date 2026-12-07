@@ -63,6 +63,9 @@ function gtScore(p: GtPool): number {
 }
 
 const httpsOrNull = (u: string | null | undefined): string | null => (u && /^https:\/\/[^\s]+$/.test(u) && u.length < 1000 ? u : null);
+/** Metaplex metadata links may be ipfs://; the image proxy rewrites those to the configured gateway. */
+const metadataUriOrNull = (u: string | null | undefined): string | null =>
+  u && /^ipfs:\/\/[^\s]+$/.test(u) && u.length < 1000 ? u : httpsOrNull(u);
 
 export class Discovery {
   private timer: NodeJS.Timeout | null = null;
@@ -359,7 +362,7 @@ export class Discovery {
       symbol,
       name,
       imageSource: httpsOrNull(p.imageUrl),
-      metadataUri: httpsOrNull(onchain?.uri),
+      metadataUri: metadataUriOrNull(onchain?.uri),
       imageHidden: this.d.cfg.hideOffensive && isOffensive(name, symbol, p.name, p.symbol),
       migratedAt: p.createdAt,
       addedAt: nowSec(),

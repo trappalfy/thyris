@@ -6,7 +6,7 @@ import { GeckoClient, parseGtOhlcv, parseGtPools } from "../src/gecko";
 import type { Logger } from "../src/log";
 import { MarketState, MarketStore } from "../src/state";
 import { nowSec } from "../src/util";
-import { assertPublicHttps, publicLookup, sniffImage, toThumbnail } from "../src/images";
+import { assertPublicHttps, ipfsToGateway, publicLookup, sniffImage, toThumbnail } from "../src/images";
 import { cleanText, isOffensive } from "../src/offensive";
 import { normalizeOwner } from "../src/util";
 import { parseChannel } from "../src/bus";
@@ -14,16 +14,23 @@ import { Health } from "../src/health";
 import { fixture, silentLog } from "./helpers";
 
 describe("image proxy guards", () => {
-  it("re-encodes png/jpeg/gif/webp to a 96x96 WebP and refuses SVG", async () => {
+  it("re-encodes png/jpeg/gif/webp to a 128x128 WebP and refuses SVG", async () => {
     const png = await sharp({ create: { width: 300, height: 200, channels: 3, background: "#4060a0" } }).png().toBuffer();
     expect(sniffImage(png)).toBe("png");
     const out = await toThumbnail(png);
     const meta = await sharp(out).metadata();
     expect(meta.format).toBe("webp");
-    expect([meta.width, meta.height]).toEqual([96, 96]);
+    expect([meta.width, meta.height]).toEqual([128, 128]);
     const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
     expect(sniffImage(svg)).toBeNull();
     await expect(toThumbnail(svg)).rejects.toThrow();
+  });
+
+  it("rewrites ipfs:// links to the gateway", () => {
+    const g = "https://gw.example/ipfs/";
+    expect(ipfsToGateway("ipfs://bafyabc/meta.json", g)).toBe("https://gw.example/ipfs/bafyabc/meta.json");
+    expect(ipfsToGateway("ipfs://ipfs/bafyabc", g)).toBe("https://gw.example/ipfs/bafyabc");
+    expect(ipfsToGateway("https://x.example/a.png", g)).toBe("https://x.example/a.png");
   });
 
   it("only fetches https from public hosts", async () => {

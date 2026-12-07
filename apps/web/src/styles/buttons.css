@@ -1,0 +1,65 @@
+/* Thyris buttons. Pill shape, light that comes from one edge (user ref: buttons/R1-user-ref-lit-buttons.png),
+   recoloured to the brand: warm rim #F6EEE6 and ice #C4E4E1. No other glows anywhere on the site. */
+.tb{--h:48px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:var(--h);padding:0 28px;border-radius:999px;font:500 15px/1 var(--font-ui);letter-spacing:-.005em;
+  white-space:nowrap;cursor:pointer;user-select:none;border:0;text-decoration:none;
+  transition:transform .18s ease,box-shadow .25s ease,filter .25s ease}
+.tb:active{transform:translateY(1px) scale(.99)}
+.tb:focus-visible{outline:2px solid #C4E4E1;outline-offset:4px}
+.tb.sm{--h:40px;padding:0 20px;font-size:14px}
+.tb.lg{--h:54px;padding:0 32px;font-size:16px}
+.tb::before,.tb::after{content:"";position:absolute;pointer-events:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+
+/* 1 · primary: cream metal, ice light source on the right edge */
+.tb-light{color:#0A0F0E;
+  background:
+    radial-gradient(70px 46px at 100% 50%,rgba(196,228,225,.95),rgba(196,228,225,0) 72%),
+    linear-gradient(180deg,#FFFDFA 0%,#F1ECE6 46%,#DCE2DF 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35)}
+.tb-light::after{right:-24px;top:50%;width:76px;height:76px;transform:translateY(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(232,250,247,1) 0%,rgba(196,228,225,.62) 30%,rgba(196,228,225,0) 68%);filter:blur(7px)}
+.tb-light::before{right:2px;top:22%;bottom:22%;width:10px;border-radius:999px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(2px)}
+.tb-light:hover::after{transform:translateY(-50%) scale(1.18)}
+
+/* 2 · secondary: black pill, warm rim light on the left edge */
+.tb-dark{color:#E7F0ED;border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#121B19 0%,#060908 100%) padding-box,
+    linear-gradient(90deg,rgba(246,226,200,.95) 0%,rgba(246,238,230,.22) 26%,rgba(255,255,255,.07) 55%,rgba(196,228,225,.22) 100%) border-box;
+  box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.tb-dark::before{left:-26px;top:50%;width:80px;height:80px;transform:translateY(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(248,226,196,.9) 0%,rgba(242,214,178,.34) 32%,rgba(242,214,178,0) 68%);filter:blur(8px)}
+.tb-dark::after{left:1px;top:1px;bottom:1px;width:46%;border-radius:999px 0 0 999px;
+  background:radial-gradient(90px 40px at 0% 50%,rgba(246,226,200,.24),transparent 70%)}
+.tb-dark:hover::before{transform:translateY(-50%) translateX(6px) scale(1.12)}
+
+/* 3 · ring: dark pill with an ice ring of light all around (sparingly: one per screen) */
+.tb-ring{color:#E7F0ED;background:linear-gradient(180deg,#0C1412,#050807);
+  box-shadow:inset 0 0 0 1px rgba(196,228,225,.85),inset 0 0 14px rgba(196,228,225,.12),0 0 0 3px rgba(196,228,225,.08),0 0 22px rgba(196,228,225,.28)}
+.tb-ring:hover{box-shadow:inset 0 0 0 1px #DDF2EF,inset 0 0 16px rgba(196,228,225,.18),0 0 0 3px rgba(196,228,225,.12),0 0 30px rgba(196,228,225,.38)}
+
+/* 4 · bezel: light pill set into a dark bezel (app: the one main action in the ticket) */
+.tb-bezel{color:#0A0F0E;background:linear-gradient(180deg,#FAF8F4 0%,#E4E7E4 60%,#D3D9D6 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.2),0 0 0 5px #141D1B,0 0 0 6px rgba(255,255,255,.09),0 10px 24px rgba(0,0,0,.45)}
+
+/* 5 · quiet: dark pill, hairline that goes from warm (top left) to ice (bottom right), no light */
+.tb-quiet{color:#C9D6D2;border:1px solid transparent;
+  background:linear-gradient(180deg,#0B1210,#070B0A) padding-box,
+             linear-gradient(120deg,rgba(246,226,200,.55),rgba(255,255,255,.06) 45%,rgba(196,228,225,.5)) border-box}
+.tb-quiet:hover{color:#E7F0ED}
+
+/* trading pair */
+.tb-long{color:#04130D;
+  background:radial-gradient(70px 46px at 100% 50%,rgba(220,255,240,.9),rgba(220,255,240,0) 70%),linear-gradient(180deg,#A9EED3 0%,#7FD9B8 55%,#63C4A2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35)}
+.tb-long::after{right:-24px;top:50%;width:76px;height:76px;transform:translateY(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(190,250,226,.75),rgba(127,217,184,.3) 36%,rgba(127,217,184,0) 68%);filter:blur(6px)}
+.tb-short{color:#F7E3DF;border:1px solid transparent;
+  background:linear-gradient(180deg,#1A1312 0%,#080606 100%) padding-box,
+             linear-gradient(90deg,rgba(240,170,158,.95) 0%,rgba(232,150,138,.25) 28%,rgba(255,255,255,.06) 60%,rgba(232,150,138,.2) 100%) border-box}
+.tb-short::before{left:-26px;top:50%;width:80px;height:80px;transform:translateY(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(246,176,162,.85),rgba(240,160,146,.14) 40%,rgba(240,160,146,0) 68%);filter:blur(7px)}
+
+.tb[disabled],.tb[aria-disabled=true]{filter:grayscale(1) brightness(.6);pointer-events:none}
+.tb[disabled]::before,.tb[disabled]::after,.tb[aria-disabled=true]::before,.tb[aria-disabled=true]::after{opacity:0}
+@media (prefers-reduced-motion:reduce){.tb,.tb::before,.tb::after{transition:none}}

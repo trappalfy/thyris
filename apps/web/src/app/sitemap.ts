@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
-import { DOCS } from "@/components/docs/nav";
+import { DOCS } from "@/lib/docsNav";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = env.siteUrl;

@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
-import { docsComponents } from "@/components/docs/mdx";
 
+/** Docs typography lives in the docs shell styles; MDX elements pass through unchanged. */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return { ...docsComponents, ...components };
+  return components;
 }

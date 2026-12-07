@@ -12,7 +12,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${api}`.trim(),
+  // token icons come through the same-origin /api/img proxy
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self' ${api} ${ws} ${rpc} ${rpcWs}${isDev ? " ws://localhost:* http://localhost:*" : ""}`.replace(/\s+/g, " ").trim(),
   "frame-ancestors 'none'",
@@ -26,7 +27,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   pageExtensions: ["ts", "tsx", "mdx"],
   transpilePackages: ["@thyris/core", "@thyris/pq", "@thyris/sdk"],
-  images: { unoptimized: true },
+  // next/image serves the portal photo as AVIF/WebP at the sizes the layout asks for (§3.2)
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 60 * 60 * 24 * 30, deviceSizes: [390, 640, 828, 1080, 1280, 1440, 1920, 2560, 3200] },
   async headers() {
     return [
       {

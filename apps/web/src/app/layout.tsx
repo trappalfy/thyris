@@ -1,11 +1,10 @@
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
+import { fontVars } from "@/fonts";
 import { env } from "@/lib/env";
 import "./globals.css";
 
 const title = "Thyris · Perpetuals for Solana's most active tokens";
-const description = "Perpetual markets for Solana's most active tokens. Margin secured by post-quantum signatures.";
+const description = "Perpetual markets on Solana's most active tokens, priced live from their own pools. Your margin only leaves with a post-quantum signature.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -26,8 +25,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={fontVars}>
+      <body>
+        {children}
+        <div className="grain" aria-hidden="true" />
+      </body>
     </html>
   );
 }
